@@ -1,0 +1,116 @@
+/* Entry pages use the same paper, type and index ink as the front of the dictionary. */
+.entry-sheet, .dictionary-footer, .sound-colophon { width: min(92%, 68rem); margin-inline: auto; }
+.entry-sheet { padding-block: clamp(1.25rem, 3.5vw, 3rem) 2rem; }
+.entry-title { border-top: 3px solid var(--ink); padding-top: .75rem; }
+.entry-class, .entry-reading { margin: 0; color: var(--muted); font-size: .9rem; letter-spacing: .08em; }
+.entry-class { color: var(--accent); font-weight: 650; }
+.entry-title h1 { margin: .18em 0 .12em; font-size: clamp(2.45rem,7vw,5.5rem); font-weight: 600; letter-spacing: -.045em; }
+.entry-reading { margin-bottom: 1.4rem; }
+.entry-meaning { margin: 0 0 1.35rem; padding: .7rem 0; border-block: 1px solid var(--line); font: 600 clamp(1.25rem,2.6vw,1.85rem)/1.6 var(--serif); }
+.entry-sheet h2 { font-size: clamp(1.45rem, 2.6vw, 2.15rem); margin: 0 0 .7rem; }
+.entry-sheet h3 { margin: .5rem 0; }
+.entry-sheet p { max-width: 70ch; }
+.entry-sheet :is(p, li, dd, th, td, summary) { overflow-wrap: anywhere; }
+.entry-sheet button { min-height: 44px; }
+.lex-columns { display: grid; grid-template-columns: minmax(0,1.03fr) minmax(0,1fr); grid-template-areas: "meaning figure" "facts figure"; gap: 0 clamp(2rem,5vw,4rem); align-items: start; }
+.lex-columns > .word-definition { grid-area: meaning; margin-bottom: 0; }
+.lex-columns > .entry-figure { grid-area: figure; }
+.lex-columns > .entry-reference-block { grid-area: facts; }
+.lex-columns > *, .word-notation > * { min-width: 0; }
+.word-definition { margin: .75rem 0 1.8rem; }
+.word-definition h2, .entry-facts h2, .related-words h2 { color: var(--accent); }
+.entry-facts { margin: 1.4rem 0; }
+.entry-facts dl { margin: 0; }
+.entry-facts dl > div { display: grid; grid-template-columns: minmax(7rem,.68fr) minmax(0,1.32fr); gap: .75rem; border-top: 1px solid var(--line); padding: .5rem 0; }
+.entry-facts dt { align-self: baseline; color: var(--muted); letter-spacing: .065em; font-size: .78rem; }
+.entry-facts dd { margin: 0; }
+.entry-resources, .related-words, .entry-references { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.3rem; }
+.entry-resources a, .related-words a { padding-block: .45rem; }
+.entry-figure { margin: .75rem 0 0; }
+.entry-figure img { display: block; width: 100%; height: auto; background: #0c1012; border: 1px solid var(--ink); }
+.entry-figure figcaption { margin-top: .6rem; padding-left: .75rem; border-left: 2px solid var(--accent); font-size: .88rem; color: var(--muted); }
+.word-usage, .usage-example, .garden-section, .word-notation, .mix-index { border-top: 2px solid var(--ink); margin-top: 2rem; padding-top: 1.1rem; }
+.entry-references { margin-bottom: 1.2rem; }
+.usage-note { display: grid; grid-template-columns: minmax(11rem,1fr) minmax(0,2fr); gap: .4rem 2rem; border-top: 1px solid var(--line); padding: 1.1rem 0; }
+.usage-note h3 { grid-column: 1; color: var(--accent); }
+.usage-note > :not(h3) { grid-column: 2; margin: .25rem 0 .45rem; }
+.usage-note table { width: 100%; border-collapse: collapse; font-size: .94rem; }
+.usage-note td, .usage-note th { border-bottom: 1px solid var(--line); padding: .45rem; text-align: left; }
+.usage-note th { width: 40%; }
+.usage-example > div, .resident-entry { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); align-items: center; gap: 1.5rem; }
+.usage-example img { width: 100%; }
+.related-words { margin-top: 2.3rem; border-block: 1px solid var(--ink); padding: 1rem 0; }
+.related-words h2 { font-size: 1.15rem; margin: 0 .5rem 0 0; }
+.dictionary-footer, .sound-colophon { padding: 1rem 0 2.5rem; display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; }
+.publication, .lex-counter { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem 1rem; font-size: .9rem; color: var(--muted); }
+.lex-counter .moe-counter-image { display: block; width: auto; max-width: min(100%,16rem); height: auto; }
+.dictionary-footer .pixel-companions { width: 100%; display: flex; align-items: end; flex-wrap: wrap; gap: .65rem; padding-top: .6rem; }
+.pixel-companions canvas { image-rendering: pixelated; }
+.dictionary-footer .pixel-companions.is-running canvas { animation: page-pet-hop 1.8s var(--beat,0s) ease-out infinite; }
+@keyframes page-pet-hop { 0%,72%,100% { transform: none } 86% { transform: translateY(-4px) } }
+
+/* The interaction surface is independent from the page scroll area. */
+.resident-entry { border-block: 1px solid var(--line); padding-block: 1rem; }
+.resident-entry :is(button,a) { margin: .3rem .4rem .25rem 0; }
+.portrait-field { background: #eee9d8; display: grid; place-items: center; }
+#hero-interact { display: grid; place-items: center; position: relative; width: 100%; min-width: 0; height: clamp(14rem,28vw,22rem); padding: .5rem; margin: 0; border: 0; background: transparent; }
+#hero-interact .hero-character { grid-area: 1 / 1; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+#hero-interact .hero-blink { opacity: 0; }
+#hero-interact.is-blinking .hero-blink { opacity: 1; }
+#hero-reaction { position: absolute; inset: .75rem .75rem auto auto; display: none; padding: .5rem; background: var(--paper); border: 1px solid var(--ink); color: var(--ink); }
+#hero-interact.is-reacting #hero-reaction { display: block; }
+#hero-interact.is-reacting .hero-character { animation: page-pet-hop .55s ease-out; }
+#pet { position: fixed; top: 0; left: 0; width: 5.4rem; height: auto; z-index: 4; pointer-events: none; }
+#pet canvas { display: block; width: 100%; height: auto; }
+#pet-garden { position: relative; isolation: isolate; overflow: hidden; width: 100%; height: clamp(32rem,53vw,44rem); margin-top: 1rem; background: #122226 url('/assets/gallery/garden.svg') center / 100% 100% no-repeat; border: 1px solid var(--ink); }
+#garden-time { position: absolute; top: 1rem; left: 1rem; padding: .1rem .5rem; background: #151c26; color: #fff; font-size: .85rem; }
+#pet-garden .garden-pet { position: absolute; top: 0; left: 0; display: flex; flex-direction: column; align-items: center; width: var(--pet-size,60px); padding: 0; background: transparent; border: 0; color: white; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.garden-pet canvas { display: block; width: 100%; height: auto; }
+.garden-name { background: #091615cc; padding-inline: .25rem; color: white; font-size: .75rem; white-space: nowrap; }
+.garden-pet .sleep-sign, .garden-pet .garden-speech { position: absolute; display: none; }
+.garden-pet[data-behavior=sleep] .sleep-sign { display: block; inset: 15% 0 auto auto; font: bold .8rem/1.2 sans-serif; text-shadow: 0 1px 2px #101010; }
+.garden-pet.is-chatting .garden-speech { display: block; bottom: 100%; left: 50%; transform: translateX(-50%); padding: .3rem; width: max-content; max-width: 7.5rem; color: var(--ink); background: var(--paper); font-size: .78rem; border: 1px solid var(--ink); }
+.garden-pet.is-dragging { cursor: grabbing; }
+.garden-switches, .listening-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+.only-a11y { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Sound entries index the available textures separately from playback. */
+.word-notation { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); gap: clamp(1.25rem,4vw,3rem); }
+.entry-sheet fieldset { min-width: 0; border: 0; margin: 0 0 .8rem; padding: 0; }
+.entry-sheet legend { color: var(--accent); font-weight: 650; margin: .4rem 0; padding: 0; }
+.sound-choices button { margin: .12rem .2rem .32rem 0; padding: .45rem .7rem; background: transparent; }
+.sound-choices button small { display: block; color: inherit; font-size: .72rem; }
+.sound-choices button[aria-pressed=true] { color: white; border-color: var(--ink); background: var(--ink); }
+.listening-strip, .score-status { display: flex; align-items: baseline; justify-content: space-between; gap: .8rem; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+.listening-strip { border-block: 1px solid var(--line); padding: .6rem 0; margin-bottom: .85rem; }
+.listening-buttons .pronounce { background: var(--accent); color: white; border-color: var(--accent); font-weight: 650; }
+#live, #status, #message { font-size: .92rem; }
+.focus-notation { padding: .65rem 1rem; color: #f3f7e7; background: #152526; }
+.focus-notation canvas { display: block; width: 100%; height: clamp(4rem,8vw,6.5rem); }
+.score-status { font-size: .83rem; }
+.sound-faders { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(11rem,100%),1fr)); gap: .5rem 1rem; }
+.mix-word { min-width: 0; display: grid; align-items: baseline; grid-template-columns: minmax(0,1fr) auto; gap: .3rem .6rem; }
+.sound-faders .mix-word { border-block-start: 1px solid var(--line); padding: .75rem 0; }
+.mix-word input { grid-column: 1 / -1; width: 100%; min-height: 30px; margin: 0; }
+.mix-word small { grid-column: 1 / -1; color: var(--muted); }
+.mix-word output { font-variant-numeric: tabular-nums; color: var(--accent); }
+.instrument-words label { display: inline-flex; align-items: center; min-height: 44px; margin-right: 1rem; }
+.instrument-words input { margin-right: .4rem; }
+.sleep-timer select { padding: .4rem; margin-left: .4rem; }
+.chaos-note, .audio-source { margin-top: 1.4rem; padding: 1rem; border-inline-start: 3px solid var(--accent); background: #f1eedf; }
+.chaos-note p { margin-bottom: 0; }
+.chaos-note label { font-weight: 650; }
+.audio-source summary { font-weight: 650; }
+@media (max-width: 710px) {
+  .lex-columns, .word-notation, .usage-note, .resident-entry, .usage-example > div { grid-template-columns: minmax(0,1fr); }
+  .lex-columns, .usage-note { gap: .65rem; }
+  .lex-columns { grid-template-areas: "meaning" "figure" "facts"; }
+  .usage-note > :not(h3) { grid-column: 1; }
+  .entry-title h1 { font-size: clamp(2.05rem,9.2vw,3.45rem); }
+  #pet-garden { height: 37rem; }
+  .entry-facts dl > div { grid-template-columns: minmax(5rem, .7fr) minmax(0,1.3fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dictionary-page *, .dictionary-page *::before, .dictionary-page *::after { animation: none !important; transition: none !important; }
+}
+html[data-still] .dictionary-page * { animation: none !important; transition: none !important; }
