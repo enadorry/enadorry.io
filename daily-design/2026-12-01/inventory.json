@@ -1,0 +1,1461 @@
+{
+  "h2orobot.html": {
+    "title": "H2OROBOT — enadorry",
+    "body": "本文へ移動enadorry作品記録音プロフィール制作についてFAQ連絡先動きを止める ← Unityでつくったもの H2OROBOT そのスマホで、水の中まで。 仕組みが見えるように、READMEをもとに描いた図です。アプリの実際の画面とは異なります。 スマホのボタンを押したら、水の中のロボットが動く。そんな操作をするためにつくったのがH2OROBOTです。Unity製のAndroidアプリと、ESP32側のプログラムを公開しています。 画面をタップしてもいいし、DualSenseなどのコントローラーをスマホにつないでも大丈夫。操作をWi-Fi／UDPでESP32に送り、移動やアーム、かごを動かします。 TOOLS / PLATFORMUnity / Android / ESP32 / Wi-Fi / UDPVERIFIED ENVIRONMENTAndroid 13以降・配布されたESP32 Dev BoardREADMEに記載された動作確認環境LICENSEMIT LicenseREADME UPDATED2026.10.01 GitHub / ソースコード ↗ 最新APKを探す ↗ 操作は、やりやすいほうで。DualSenseなら、こんな操作まずWi-Fi。それからアプリ。自分の環境で動かしてみるなら。 操作は、やりやすいほうで。スマホの画面からロボットを操作できますDualSenseなどのゲームコントローラーも使えますスティックやボタンで、移動・アーム・かごを操作しますAndroidアプリとESP32側のプログラムを公開しています DualSenseなら、こんな操作入力動作左スティック・十字キー前後左右の移動R1 / R2アームを上げる / 下げる△ / ×かごを上げる / 下げる右スティック十字キーの上・下を押しているときに方角を調整 まずWi-Fi。それからアプリ。ESP32側のSSIDとパスワードを、自分の環境に合わせて設定して書き込みます。スマホを、ESP32が出しているWi-Fiにつなぎます。つながったらアプリを起動。画面かコントローラーから操作します。先にアプリを開いてしまったら、Wi-Fiにつないだあとで一度終了して、開き直してください。反応がないときは、モバイル通信をOFFにして接続を確かめる方法もREADMEにあります。つなぎ方をREADMEで見る ↗ 自分の環境で動かしてみるなら。Unityに H2Ov1.1.unitypackage を読み込んで、Android向けのAPKをビルドします。READMEの推奨バージョンは 6000.3.7f1。画面は横向きで使うので、縦向き・縦向き（逆）の自動回転を無効にしてください。ESP32には kibann.ino.ino をArduino IDEなどから書き込みます。iOS向けは、Android版ほど手順や配布環境が整っていません。使う前にREADMEを確かめてください。MIT Licenseで公開しています。人に危害を与える目的や、戦争のためには使わないでほしいです。詳しい利用条件と問い合わせ先は、READMEを確認してください。ビルドの手順を見る ↗ UnityのページへUnityでの制作← © 2026 enadorry次は、何をつくろうかな。訪問数いちばん上へ ↑",
+    "links": [
+      [
+        "本文へ移動",
+        "#content"
+      ],
+      [
+        "enadorry",
+        "/index.html"
+      ],
+      [
+        "作品",
+        "/index.html#works"
+      ],
+      [
+        "記録",
+        "/index.html#notes"
+      ],
+      [
+        "音",
+        "/index.html#soundscape"
+      ],
+      [
+        "プロフィール",
+        "/index.html#about"
+      ],
+      [
+        "制作について",
+        "/index.html#concept"
+      ],
+      [
+        "FAQ",
+        "/index.html#faq"
+      ],
+      [
+        "連絡先",
+        "/index.html#contact"
+      ],
+      [
+        "← Unityでつくったもの",
+        "/interactive.html"
+      ],
+      [
+        "GitHub / ソースコード ↗",
+        "https://github.com/enadorry/H2OROBOT"
+      ],
+      [
+        "最新APKを探す ↗",
+        "https://github.com/enadorry/H2OROBOT/releases/latest"
+      ],
+      [
+        "操作は、やりやすいほうで。",
+        "#h2o-features"
+      ],
+      [
+        "DualSenseなら、こんな操作",
+        "#h2o-controls"
+      ],
+      [
+        "まずWi-Fi。それからアプリ。",
+        "#h2o-start"
+      ],
+      [
+        "自分の環境で動かしてみるなら。",
+        "#h2o-build"
+      ],
+      [
+        "つなぎ方をREADMEで見る ↗",
+        "https://github.com/enadorry/H2OROBOT#%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95"
+      ],
+      [
+        "ビルドの手順を見る ↗",
+        "https://github.com/enadorry/H2OROBOT#%E3%83%93%E3%83%AB%E3%83%89%E6%96%B9%E6%B3%95"
+      ],
+      [
+        "UnityのページへUnityでの制作←",
+        "/interactive.html"
+      ],
+      [
+        "",
+        "https://count.getloli.com/"
+      ],
+      [
+        "いちばん上へ ↑",
+        "#home"
+      ]
+    ],
+    "images": [
+      [
+        "/assets/gallery/h2orobot.svg",
+        "スマートフォンの操作データをWi-Fi・UDPでESP32へ送り、水中ロボットの移動・アーム・かごを制御する構成図"
+      ],
+      [
+        null,
+        "Enadorryのアクセスカウンター"
+      ]
+    ],
+    "controls": [
+      [
+        "button",
+        "motion",
+        null,
+        "動きを止める"
+      ]
+    ],
+    "scripts": [
+      "/favicon.js",
+      "/pixel-companions.js",
+      "/moe-counter.js"
+    ],
+    "counter": [
+      "https://count.getloli.com/@Enadorry?theme=kasuterura-4&padding=7&offset=0&align=top&scale=1&pixelated=1&darkmode=auto"
+    ],
+    "pets": [
+      "paradox",
+      "myu",
+      "handa",
+      "synth",
+      "marble",
+      "noise",
+      "error",
+      "mint-radio",
+      "oto",
+      "minto",
+      "shizuku-cyber",
+      "shizuku",
+      "ribbon",
+      "lilia",
+      "sora",
+      "chloe",
+      "note",
+      "yozora",
+      "mashiro",
+      "chrono",
+      "mobius",
+      "mimi",
+      "yume",
+      "stella",
+      "veil"
+    ]
+  },
+  "interactive.html": {
+    "title": "Unityでの制作 — enadorry",
+    "body": "本文へ移動enadorry作品記録音プロフィール制作についてFAQ連絡先動きを止める ← All works Unityでの制作 押したあとの反応まで、つくりたい。 ゲーム画面は未掲載です。入力と動きを表すオリジナルのコンセプト図を展示しています。 文字が出る速さや、ボタンを押したあとの反応。少し変えるだけで、触った感じが変わるのがおもしろい。Unityで会話演出やゲームパッド入力、UIをつくりながら、その感じを確かめています。 YEAR制作年未登録TOOLS / MEDIUMUnity / C# / Blender GitHub ↗ FEATURED PROJECT H2OROBOTスマホで、水中ロボットを動かす。UnityでつくったAndroidアプリから、ESP32へ操作を送ります。画面をタップしても、DualSenseなどのコントローラーを使っても。移動・アーム・かごを操作できます。View project ↗ 次の作品ローカルLLM会話Bot→ © 2026 enadorry次は、何をつくろうかな。訪問数いちばん上へ ↑",
+    "links": [
+      [
+        "本文へ移動",
+        "#content"
+      ],
+      [
+        "enadorry",
+        "/index.html"
+      ],
+      [
+        "作品",
+        "/index.html#works"
+      ],
+      [
+        "記録",
+        "/index.html#notes"
+      ],
+      [
+        "音",
+        "/index.html#soundscape"
+      ],
+      [
+        "プロフィール",
+        "/index.html#about"
+      ],
+      [
+        "制作について",
+        "/index.html#concept"
+      ],
+      [
+        "FAQ",
+        "/index.html#faq"
+      ],
+      [
+        "連絡先",
+        "/index.html#contact"
+      ],
+      [
+        "← All works",
+        "/index.html#works"
+      ],
+      [
+        "GitHub ↗",
+        "https://github.com/enadorry"
+      ],
+      [
+        "H2OROBOTスマホで、水中ロボットを動かす。UnityでつくったAndroidアプリから、ESP32へ操作を送ります。画面をタップしても、DualSenseなどのコントローラーを使っても。移動・アーム・かごを操作できます。View project ↗",
+        "/h2orobot.html"
+      ],
+      [
+        "次の作品ローカルLLM会話Bot→",
+        "/local-ai.html"
+      ],
+      [
+        "",
+        "https://count.getloli.com/"
+      ],
+      [
+        "いちばん上へ ↑",
+        "#home"
+      ]
+    ],
+    "images": [
+      [
+        "/assets/gallery/orbit.svg",
+        "暗い空間に浮かぶ赤い軌道とインタラクションの座標"
+      ],
+      [
+        "/assets/gallery/h2orobot.svg",
+        "スマートフォンからWi-FiとUDPでESP32へ信号を送り、水中ロボットを制御する構成図"
+      ],
+      [
+        null,
+        "Enadorryのアクセスカウンター"
+      ]
+    ],
+    "controls": [
+      [
+        "button",
+        "motion",
+        null,
+        "動きを止める"
+      ]
+    ],
+    "scripts": [
+      "/favicon.js",
+      "/pixel-companions.js",
+      "/moe-counter.js"
+    ],
+    "counter": [
+      "https://count.getloli.com/@Enadorry?theme=kasuterura-4&padding=7&offset=0&align=top&scale=1&pixelated=1&darkmode=auto"
+    ],
+    "pets": [
+      "paradox",
+      "myu",
+      "handa",
+      "synth",
+      "marble",
+      "noise",
+      "error",
+      "mint-radio",
+      "oto",
+      "minto",
+      "shizuku-cyber",
+      "shizuku",
+      "ribbon",
+      "lilia",
+      "sora",
+      "chloe",
+      "note",
+      "yozora",
+      "mashiro",
+      "chrono",
+      "mobius",
+      "mimi",
+      "yume",
+      "stella",
+      "veil"
+    ]
+  },
+  "local-ai.html": {
+    "title": "ローカルLLM会話Bot — enadorry",
+    "body": "本文へ移動enadorry作品記録音プロフィール制作についてFAQ連絡先動きを止める ← All works ローカルLLM会話Bot 手元のAI、今日はどう返すかな。 実際の会話ログではなく、メッセージの往復を表すオリジナルのコンセプト図です。 Discordで話しかけると、Ollamaで動かしているAIが返事をするBotです。頼み方や性格の設定を変えると、返し方もちょっと変わる。どんな会話になるのか、調整しながら試しています。 YEAR制作年未登録TOOLS / MEDIUMPython / Discord / Ollama GitHub ↗ 次の作品水中ロボット制御→ © 2026 enadorry次は、何をつくろうかな。訪問数いちばん上へ ↑",
+    "links": [
+      [
+        "本文へ移動",
+        "#content"
+      ],
+      [
+        "enadorry",
+        "/index.html"
+      ],
+      [
+        "作品",
+        "/index.html#works"
+      ],
+      [
+        "記録",
+        "/index.html#notes"
+      ],
+      [
+        "音",
+        "/index.html#soundscape"
+      ],
+      [
+        "プロフィール",
+        "/index.html#about"
+      ],
+      [
+        "制作について",
+        "/index.html#concept"
+      ],
+      [
+        "FAQ",
+        "/index.html#faq"
+      ],
+      [
+        "連絡先",
+        "/index.html#contact"
+      ],
+      [
+        "← All works",
+        "/index.html#works"
+      ],
+      [
+        "GitHub ↗",
+        "https://github.com/enadorry"
+      ],
+      [
+        "次の作品水中ロボット制御→",
+        "/underwater.html"
+      ],
+      [
+        "",
+        "https://count.getloli.com/"
+      ],
+      [
+        "いちばん上へ ↑",
+        "#home"
+      ]
+    ],
+    "images": [
+      [
+        "/assets/gallery/dialogue.svg",
+        "言葉が細い白い信号となって往復する会話Botのコンセプト図"
+      ],
+      [
+        null,
+        "Enadorryのアクセスカウンター"
+      ]
+    ],
+    "controls": [
+      [
+        "button",
+        "motion",
+        null,
+        "動きを止める"
+      ]
+    ],
+    "scripts": [
+      "/favicon.js",
+      "/pixel-companions.js",
+      "/moe-counter.js"
+    ],
+    "counter": [
+      "https://count.getloli.com/@Enadorry?theme=kasuterura-4&padding=7&offset=0&align=top&scale=1&pixelated=1&darkmode=auto"
+    ],
+    "pets": [
+      "paradox",
+      "myu",
+      "handa",
+      "synth",
+      "marble",
+      "noise",
+      "error",
+      "mint-radio",
+      "oto",
+      "minto",
+      "shizuku-cyber",
+      "shizuku",
+      "ribbon",
+      "lilia",
+      "sora",
+      "chloe",
+      "note",
+      "yozora",
+      "mashiro",
+      "chrono",
+      "mobius",
+      "mimi",
+      "yume",
+      "stella",
+      "veil"
+    ]
+  },
+  "companions.html": {
+    "title": "Companions — enadorry",
+    "body": "本文へ移動enadorry作品記録音プロフィール制作についてFAQ連絡先動きを止める ← All works Companions 作業の横に、うちの子たち。 SHIZUKU / COMPANION SHIZUKU / COMPANION 気になる子をクリックすると、ちょっと反応してくれます。 別の子・画風に切り替える ↗ カーソルのShizukuを表示 / 非表示 25人の庭へ COLLECTION / TWENTY-FIVE COMPANIONSTHE LITTLE GARDENうちの子の庭.特に何かしなくても大丈夫。歩いたり眠ったりするところを、のんびり眺める庭です。25 CHARACTERS / NO DUPLICATES歩いている子もいれば、もう寝ている子も。つまんでドラッグすると移動できます。クリックで動きを選ぶと、その動きを繰り返します。おまかせに戻したいときは「自由に遊ばせる」をどうぞ。吹き出しは約2.4秒で消えます。LOCAL TIMEz z zクロエz z zノートz z zパラドクスz z zみゅうz z zはんだz z zシンセz z zマーブルz z zノイズz z zエラーz z zミントz z zOtoz z zMintoz z zShizukuz z zAzurez z zリボンz z zLiliaz z zSoraz z zよぞらz z zましろz z zクロノz z zメビウスz z zミミz z zユメz z zステラz z zヴェイルENADORRY'S LITTLE GARDEN端末の時刻に合わせて過ごしています。ドラッグで移動、クリックで動きを選べます。キーボードなら、ペットにフォーカスして矢印キーで移動できます。自由に遊ばせる ↗動きを止める庭のペットを表示するにはJavaScriptを有効にしてください。 Shizuku、Soraと、全部で25種類の仲間たち。画面の隅でちょこちょこ動いていると、なんだか気になる。そんな子たちを、ひとつの庭に集めました。 YEAR制作年未登録TOOLS / MEDIUMCharacter / Animation / Web GitHub ↗ 次の作品Unityでのゲーム制作→ © 2026 enadorry次は、何をつくろうかな。訪問数いちばん上へ ↑シズク",
+    "links": [
+      [
+        "本文へ移動",
+        "#content"
+      ],
+      [
+        "enadorry",
+        "/index.html"
+      ],
+      [
+        "作品",
+        "/index.html#works"
+      ],
+      [
+        "記録",
+        "/index.html#notes"
+      ],
+      [
+        "音",
+        "/index.html#soundscape"
+      ],
+      [
+        "プロフィール",
+        "/index.html#about"
+      ],
+      [
+        "制作について",
+        "/index.html#concept"
+      ],
+      [
+        "FAQ",
+        "/index.html#faq"
+      ],
+      [
+        "連絡先",
+        "/index.html#contact"
+      ],
+      [
+        "← All works",
+        "/index.html#works"
+      ],
+      [
+        "25人の庭へ",
+        "#collection"
+      ],
+      [
+        "GitHub ↗",
+        "https://github.com/enadorry"
+      ],
+      [
+        "次の作品Unityでのゲーム制作→",
+        "/interactive.html"
+      ],
+      [
+        "",
+        "https://count.getloli.com/"
+      ],
+      [
+        "いちばん上へ ↑",
+        "#home"
+      ]
+    ],
+    "images": [
+      [
+        "/assets/gallery/shizuku-768.webp",
+        "シズクちゃん"
+      ],
+      [
+        "/assets/gallery/shizuku-blink-768.webp",
+        ""
+      ],
+      [
+        null,
+        "Enadorryのアクセスカウンター"
+      ]
+    ],
+    "controls": [
+      [
+        "button",
+        "motion",
+        null,
+        "動きを止める"
+      ],
+      [
+        "button",
+        "hero-interact",
+        "シズクちゃんに話しかける",
+        ""
+      ],
+      [
+        "button",
+        "companion-shuffle",
+        null,
+        "別の子・画風に切り替える ↗"
+      ],
+      [
+        "button",
+        "companion-toggle",
+        null,
+        "カーソルのShizukuを表示 / 非表示"
+      ],
+      [
+        "button",
+        null,
+        "クロエに話しかける",
+        "z z zクロエ"
+      ],
+      [
+        "button",
+        null,
+        "ノートに話しかける",
+        "z z zノート"
+      ],
+      [
+        "button",
+        null,
+        "パラドクスに話しかける",
+        "z z zパラドクス"
+      ],
+      [
+        "button",
+        null,
+        "みゅうに話しかける",
+        "z z zみゅう"
+      ],
+      [
+        "button",
+        null,
+        "はんだに話しかける",
+        "z z zはんだ"
+      ],
+      [
+        "button",
+        null,
+        "シンセに話しかける",
+        "z z zシンセ"
+      ],
+      [
+        "button",
+        null,
+        "マーブルに話しかける",
+        "z z zマーブル"
+      ],
+      [
+        "button",
+        null,
+        "ノイズに話しかける",
+        "z z zノイズ"
+      ],
+      [
+        "button",
+        null,
+        "エラーに話しかける",
+        "z z zエラー"
+      ],
+      [
+        "button",
+        null,
+        "ミントに話しかける",
+        "z z zミント"
+      ],
+      [
+        "button",
+        null,
+        "Otoに話しかける",
+        "z z zOto"
+      ],
+      [
+        "button",
+        null,
+        "Mintoに話しかける",
+        "z z zMinto"
+      ],
+      [
+        "button",
+        null,
+        "Shizukuに話しかける",
+        "z z zShizuku"
+      ],
+      [
+        "button",
+        null,
+        "Azureに話しかける",
+        "z z zAzure"
+      ],
+      [
+        "button",
+        null,
+        "リボンに話しかける",
+        "z z zリボン"
+      ],
+      [
+        "button",
+        null,
+        "Liliaに話しかける",
+        "z z zLilia"
+      ],
+      [
+        "button",
+        null,
+        "Soraに話しかける",
+        "z z zSora"
+      ],
+      [
+        "button",
+        null,
+        "よぞらに話しかける",
+        "z z zよぞら"
+      ],
+      [
+        "button",
+        null,
+        "ましろに話しかける",
+        "z z zましろ"
+      ],
+      [
+        "button",
+        null,
+        "クロノに話しかける",
+        "z z zクロノ"
+      ],
+      [
+        "button",
+        null,
+        "メビウスに話しかける",
+        "z z zメビウス"
+      ],
+      [
+        "button",
+        null,
+        "ミミに話しかける",
+        "z z zミミ"
+      ],
+      [
+        "button",
+        null,
+        "ユメに話しかける",
+        "z z zユメ"
+      ],
+      [
+        "button",
+        null,
+        "ステラに話しかける",
+        "z z zステラ"
+      ],
+      [
+        "button",
+        null,
+        "ヴェイルに話しかける",
+        "z z zヴェイル"
+      ],
+      [
+        "button",
+        "garden-reset",
+        null,
+        "自由に遊ばせる ↗"
+      ],
+      [
+        "button",
+        "garden-pause",
+        null,
+        "動きを止める"
+      ]
+    ],
+    "scripts": [
+      "/random-companion.js",
+      "/room.js",
+      "/garden.js",
+      "/favicon.js",
+      "/pixel-companions.js",
+      "/moe-counter.js"
+    ],
+    "counter": [
+      "https://count.getloli.com/@Enadorry?theme=kasuterura-4&padding=7&offset=0&align=top&scale=1&pixelated=1&darkmode=auto"
+    ],
+    "pets": [
+      "chloe",
+      "note",
+      "paradox",
+      "myu",
+      "handa",
+      "synth",
+      "marble",
+      "noise",
+      "error",
+      "mint-radio",
+      "oto",
+      "minto",
+      "shizuku-cyber",
+      "shizuku",
+      "ribbon",
+      "lilia",
+      "sora",
+      "yozora",
+      "mashiro",
+      "chrono",
+      "mobius",
+      "mimi",
+      "yume",
+      "stella",
+      "veil",
+      "paradox",
+      "myu",
+      "handa",
+      "synth",
+      "marble",
+      "noise",
+      "error",
+      "mint-radio",
+      "oto",
+      "minto",
+      "shizuku-cyber",
+      "shizuku",
+      "ribbon",
+      "lilia",
+      "sora",
+      "chloe",
+      "note",
+      "yozora",
+      "mashiro",
+      "chrono",
+      "mobius",
+      "mimi",
+      "yume",
+      "stella",
+      "veil"
+    ]
+  },
+  "index.html": {
+    "title": "enadorry — 気になったものを、つくってみる",
+    "body": "本文へ移動enadorry作品記録音プロフィール制作についてFAQ連絡先動きを止める制作スライド ／ 2026.11.28enadorryつくっているもの←1 / 6→01水中ロボット02Unity03庭04ローカルAI05音の庭06note 01 / ROBOTICS水中ロボット動かす ROBOTICS画面を押すと、モーターが回る。Unityの操作をUDPでESP32に送って、モーターを動かします。画面の中だけで終わらないところが、おもしろい。Unity / ESP32 / UDPH2OROBOTを詳しく見る ↗ 水中ロボット制御を見る02 / INTERACTION触って遊べるもの触れる INTERACTION押した。そのあとの感じまで。会話の出し方、ゲームパッドの操作、ボタンの反応。Unityでつくりながら、触って気持ちいい感じを探しています。Unity / C# / UI詳しく見る ↗03 / COMPANIONSうちの子たちの庭出会う COMPANIONS歩いてる。と思ったら寝てる。Shizuku、Soraと仲間たちが、歩いたり眠ったり。作業のついでに眺めてもいいし、ちょっと構ってみてもいい。Character / Animation / Web詳しく見る ↗04 / LOCAL AI会話するプログラム考える LOCAL AI手元のAIと、ちょっと話す。Discordから、Ollamaで動かすAIに話しかけます。同じモデルでも、頼み方で返事が変わる。その違いも試しています。Python / Discord / Ollama詳しく見る ↗05 / SOUNDSCAPE音の庭聴く SOUNDSCAPE作業の横で、音が流れてる。水の音や、少しずつ変わる音楽を流せます。何かするときの横にでも。静かなほうがいい日は、止めておいてください。Web Audio / Generative詳しく見る ↗06 / JOURNAL考えごとの記録残す JOURNALまだ、まとまってない話も。つくっている途中のことや、ふと気になったことをnoteに。答えが出た話も、まだ考えている話もあります。Writing / note詳しく見る ↗今日はロボット。明日はキャラクターかもしれない。気になるところから、のぞいてみてください。01H2OROBOTRobotics · Unity / ESP3202InteractionGames · Unity / C#03CompanionsDigital life · WebH2OROBOT画面で操作すると、水の中のロボットが動く。UnityとESP32をつないでいます。作品を見る ↗JOURNAL考えごとの記録記事を読み込み中…記事をもっと読む ↗note / Enadorry ↗SOUNDSCAPE音の庭水音の庭音の準備中…流す音水音の庭EVERFLOW音量 20%アクセス時に再生する水音アプリを開く ↗演奏アプリを開く ↗LISTENING最近聴いた曲読み込み中…PROFILEえなどりですegawa shuuhei2009年3月19日 生まれ。電子工作、プログラミング、3D制作をしています。画面の中も、配線の先も、気になるものはいろいろ。ロボットの配線を考えたり、Unityを触ったり。うまく動くと、やっぱりうれしい。動かないときは、どこで止まっているのか探すところから。また少しずつつくっています。コードを見にいく ↗ArduinoESP32Raspberry PiPythonC / C++C#UnityBlenderCONCEPT気になったら、ちょっと触ってみる。画面のボタンを押したら、目の前のモーターが回る。そういう、つながった瞬間がおもしろい。ロボットを動かしたり、AIと話したり、うちの子を歩かせたり。気になって触ってみたものを、ここに並べています。つくったものを見る ↓CONTACT何かあれば、こちらへ。メールenadorry@enadorry.dev↗メールアドレスをコピー X@scarlet_shuu↗INSTAGRAM@enadorry.2009↗GITHUBenadorry↗Discord↗相互リンク募集中.自分のサイトがある方、よければ相互リンクしませんか。サイト名とURLを、GitHub Issueで教えてください。相互リンクの話をする ↗INFORMATIONもう少し、えなどりのこと何をつくってるの？＋UnityでゲームやUIをつくったり、ESP32でロボットを動かしたり。Pythonも、キャラクターづくりも触っています。気になるものがいろいろあるので、ここも少しずつ増えるかもしれません。コードものぞける？＋公開しているものは GitHub ↗ に置いています。気になったら、のぞいてみてください。どこから連絡すればいい？＋enadorry@enadorry.dev または Discord ↗ からどうぞ。相互リンクしてもいい？＋ぜひ。サイト名とURLを添えて、こちらのGitHub Issue ↗ で声をかけてください。作品へ戻る© 2026 enadorry訪問数いちばん上へ ↑閉じる ×noteで原文を読む ↗水音の庭音を再生 ▷消音",
+    "links": [
+      [
+        "本文へ移動",
+        "#content"
+      ],
+      [
+        "enadorry",
+        "/index.html"
+      ],
+      [
+        "作品",
+        "/index.html#works"
+      ],
+      [
+        "記録",
+        "/index.html#notes"
+      ],
+      [
+        "音",
+        "/index.html#soundscape"
+      ],
+      [
+        "プロフィール",
+        "/index.html#about"
+      ],
+      [
+        "制作について",
+        "/index.html#concept"
+      ],
+      [
+        "FAQ",
+        "/index.html#faq"
+      ],
+      [
+        "連絡先",
+        "/index.html#contact"
+      ],
+      [
+        "H2OROBOTを詳しく見る ↗",
+        "/h2orobot.html"
+      ],
+      [
+        "水中ロボット制御を見る",
+        "/underwater.html"
+      ],
+      [
+        "詳しく見る ↗",
+        "/interactive.html"
+      ],
+      [
+        "詳しく見る ↗",
+        "/companions.html"
+      ],
+      [
+        "詳しく見る ↗",
+        "/local-ai.html"
+      ],
+      [
+        "詳しく見る ↗",
+        "#soundscape"
+      ],
+      [
+        "詳しく見る ↗",
+        "#notes"
+      ],
+      [
+        "作品を見る ↗",
+        "/h2orobot.html"
+      ],
+      [
+        "note / Enadorry ↗",
+        "https://note.com/enadorry"
+      ],
+      [
+        "水音アプリを開く ↗",
+        "/sound-apps/water/index.html"
+      ],
+      [
+        "演奏アプリを開く ↗",
+        "/sound-apps/focus/index.html"
+      ],
+      [
+        "コードを見にいく ↗",
+        "https://github.com/enadorry"
+      ],
+      [
+        "つくったものを見る ↓",
+        "#journey"
+      ],
+      [
+        "メールenadorry@enadorry.dev↗",
+        "mailto:enadorry@enadorry.dev"
+      ],
+      [
+        "X@scarlet_shuu↗",
+        "https://x.com/scarlet_shuu"
+      ],
+      [
+        "INSTAGRAM@enadorry.2009↗",
+        "https://www.instagram.com/enadorry.2009/"
+      ],
+      [
+        "GITHUBenadorry↗",
+        "https://github.com/enadorry"
+      ],
+      [
+        "Discord↗",
+        "https://discord.com/users/936835133770711051"
+      ],
+      [
+        "相互リンクの話をする ↗",
+        "https://github.com/enadorry/enadorrydev.io/issues/1"
+      ],
+      [
+        "GitHub ↗",
+        "https://github.com/enadorry"
+      ],
+      [
+        "enadorry@enadorry.dev",
+        "mailto:enadorry@enadorry.dev"
+      ],
+      [
+        "Discord ↗",
+        "https://discord.com/users/936835133770711051"
+      ],
+      [
+        "こちらのGitHub Issue ↗",
+        "https://github.com/enadorry/enadorrydev.io/issues/1"
+      ],
+      [
+        "作品へ戻る",
+        "#works"
+      ],
+      [
+        "",
+        "https://count.getloli.com/"
+      ],
+      [
+        "いちばん上へ ↑",
+        "#home"
+      ],
+      [
+        "水音の庭",
+        "#soundscape"
+      ]
+    ],
+    "images": [
+      [
+        "/assets/gallery/signal.svg",
+        ""
+      ],
+      [
+        "/assets/gallery/dialogue.svg",
+        ""
+      ],
+      [
+        "/assets/gallery/shizuku-768.webp",
+        ""
+      ],
+      [
+        "/assets/gallery/orbit.svg",
+        ""
+      ],
+      [
+        "/assets/gallery/liquid-metal-768.webp",
+        ""
+      ],
+      [
+        "/assets/gallery/light-768.webp",
+        ""
+      ],
+      [
+        "/assets/gallery/h2orobot.svg",
+        "コントローラーと水中ロボットの接続構成図"
+      ],
+      [
+        "/assets/enadorry-icon.jpg",
+        "enadorryのアイコン：白黒の猫"
+      ],
+      [
+        null,
+        "Enadorryのアクセスカウンター"
+      ]
+    ],
+    "controls": [
+      [
+        "button",
+        "motion",
+        null,
+        "動きを止める"
+      ],
+      [
+        "button",
+        "prev",
+        "前の作品",
+        "←"
+      ],
+      [
+        "button",
+        "next",
+        "次の作品",
+        "→"
+      ],
+      [
+        "button",
+        null,
+        "1枚目 水中ロボット",
+        "01水中ロボット"
+      ],
+      [
+        "button",
+        null,
+        "2枚目 Unity",
+        "02Unity"
+      ],
+      [
+        "button",
+        null,
+        "3枚目 庭",
+        "03庭"
+      ],
+      [
+        "button",
+        null,
+        "4枚目 ローカルAI",
+        "04ローカルAI"
+      ],
+      [
+        "button",
+        null,
+        "5枚目 音の庭",
+        "05音の庭"
+      ],
+      [
+        "button",
+        null,
+        "6枚目 note",
+        "06note"
+      ],
+      [
+        "button",
+        null,
+        null,
+        "01H2OROBOTRobotics · Unity / ESP32"
+      ],
+      [
+        "button",
+        null,
+        null,
+        "02InteractionGames · Unity / C#"
+      ],
+      [
+        "button",
+        null,
+        null,
+        "03CompanionsDigital life · Web"
+      ],
+      [
+        "button",
+        "note-more",
+        null,
+        "記事をもっと読む ↗"
+      ],
+      [
+        "select",
+        "sound-mode",
+        null,
+        "水音の庭EVERFLOW"
+      ],
+      [
+        "input",
+        "sound-volume",
+        "環境音の音量",
+        ""
+      ],
+      [
+        "input",
+        "sound-auto",
+        null,
+        ""
+      ],
+      [
+        "button",
+        "copy-email",
+        null,
+        "メールアドレスをコピー"
+      ],
+      [
+        "button",
+        "note-reader-close",
+        null,
+        "閉じる ×"
+      ],
+      [
+        "button",
+        "sound-play",
+        null,
+        "音を再生 ▷"
+      ],
+      [
+        "button",
+        "sound-mute",
+        "環境音をミュート",
+        "消音"
+      ]
+    ],
+    "scripts": [
+      "/favicon.js",
+      "/moe-counter.js",
+      "/notes.js",
+      "/social-settings.js",
+      "/spotify.js",
+      "/focus-engine.js",
+      "/ambience.js",
+      "/pixel-companions.js",
+      "/linear-showcase.js"
+    ],
+    "counter": [
+      "https://count.getloli.com/@Enadorry?theme=kasuterura-4&padding=7&offset=0&align=top&scale=1&pixelated=1&darkmode=auto"
+    ],
+    "pets": [
+      "paradox",
+      "myu",
+      "handa",
+      "synth",
+      "marble",
+      "noise",
+      "error",
+      "mint-radio",
+      "oto",
+      "minto",
+      "shizuku-cyber",
+      "shizuku",
+      "ribbon",
+      "lilia",
+      "sora",
+      "chloe",
+      "note",
+      "yozora",
+      "mashiro",
+      "chrono",
+      "mobius",
+      "mimi",
+      "yume",
+      "stella",
+      "veil"
+    ]
+  },
+  "underwater.html": {
+    "title": "水中ロボット制御 — enadorry",
+    "body": "本文へ移動enadorry作品記録音プロフィール制作についてFAQ連絡先動きを止める ← All works 水中ロボット制御 コントローラーの先に、水中ロボット。 実機写真は未掲載です。通信と制御を表すオリジナルのコンセプト図を展示しています。 PCでコントローラーを動かすと、その操作がUDPでESP32に届いて、モーターが回ります。通信も電源も、画面の中だけでは済まない。実機で確かめながら組み上げた水中ロボットです。 YEAR制作年未登録TOOLS / MEDIUMESP32 / Unity / C# / UDP GitHub ↗ 次の作品Companions→ © 2026 enadorry次は、何をつくろうかな。訪問数いちばん上へ ↑",
+    "links": [
+      [
+        "本文へ移動",
+        "#content"
+      ],
+      [
+        "enadorry",
+        "/index.html"
+      ],
+      [
+        "作品",
+        "/index.html#works"
+      ],
+      [
+        "記録",
+        "/index.html#notes"
+      ],
+      [
+        "音",
+        "/index.html#soundscape"
+      ],
+      [
+        "プロフィール",
+        "/index.html#about"
+      ],
+      [
+        "制作について",
+        "/index.html#concept"
+      ],
+      [
+        "FAQ",
+        "/index.html#faq"
+      ],
+      [
+        "連絡先",
+        "/index.html#contact"
+      ],
+      [
+        "← All works",
+        "/index.html#works"
+      ],
+      [
+        "GitHub ↗",
+        "https://github.com/enadorry"
+      ],
+      [
+        "次の作品Companions→",
+        "/companions.html"
+      ],
+      [
+        "",
+        "https://count.getloli.com/"
+      ],
+      [
+        "いちばん上へ ↑",
+        "#home"
+      ]
+    ],
+    "images": [
+      [
+        "/assets/gallery/signal.svg",
+        "水中ロボットの通信経路を青い信号線で描いたコンセプト図"
+      ],
+      [
+        null,
+        "Enadorryのアクセスカウンター"
+      ]
+    ],
+    "controls": [
+      [
+        "button",
+        "motion",
+        null,
+        "動きを止める"
+      ]
+    ],
+    "scripts": [
+      "/favicon.js",
+      "/pixel-companions.js",
+      "/moe-counter.js"
+    ],
+    "counter": [
+      "https://count.getloli.com/@Enadorry?theme=kasuterura-4&padding=7&offset=0&align=top&scale=1&pixelated=1&darkmode=auto"
+    ],
+    "pets": [
+      "paradox",
+      "myu",
+      "handa",
+      "synth",
+      "marble",
+      "noise",
+      "error",
+      "mint-radio",
+      "oto",
+      "minto",
+      "shizuku-cyber",
+      "shizuku",
+      "ribbon",
+      "lilia",
+      "sora",
+      "chloe",
+      "note",
+      "yozora",
+      "mashiro",
+      "chrono",
+      "mobius",
+      "mimi",
+      "yume",
+      "stella",
+      "veil"
+    ]
+  },
+  "sound-apps/focus/index.html": {
+    "title": "EVERFLOW | 終わらない音楽",
+    "body": "本文へ移動enadorry作品記録音プロフィール制作についてFAQ連絡先動きを止める EVERFLOWGENERATIVE RADIO次は、どんな音かな。鍵盤や電子音が、少しずつ違うフレーズを奏でます。作業のおともにでも。気になったら、音の設定も触ってみてください。 A SESSION WITHOUT AN END FLOATING / 漂う00:00 Dm9待機中∞ LIVE COMPOSITION ▶演奏をはじめる ↻ READY · 再生すると音が流れます 音量 55% 音をちょっと変えてみる設定を変えると、次のフレーズから少しずつ音が変わります。演奏の雰囲気 01漂うAMBIENT JAZZ 02揺れるELECTRONIC GROOVE 03夢を見るNOCTURNAL KEYS フレーズの設定 テンポ 88 BPM ゆったり 軽やか 音数 45% 余白 賑わい 残響 60% 近く 遠く 演奏する楽器 鍵盤 電子音 ベース ドラム 4拍ごとに全ランダムCHAOS 4拍ごとに音程、コード、音色、リズム、楽器、テンポ、音数、残響、定位が変わります。次に何が来るかはおまかせ。音量は固定で、オフにすると元の設定に戻ります。 ORIGINAL INSTRUMENTAL · PROCEDURAL SYNTHESISどこから音が来てるの？音楽理論と確率を使って、その場で曲をつくっています。既存の音源を流したり、複製したりする仕組みではありません。歌声や歌詞も入りません。タブを閉じると演奏は止まります。スマホの画面を消したときや、別のアプリに移ったときも、ブラウザによって止まることがあります。つくるきっかけになったプレイリストENADORRY / 01",
+    "links": [
+      [
+        "本文へ移動",
+        "#content"
+      ],
+      [
+        "enadorry",
+        "/index.html"
+      ],
+      [
+        "作品",
+        "/index.html#works"
+      ],
+      [
+        "記録",
+        "/index.html#notes"
+      ],
+      [
+        "音",
+        "/index.html#soundscape"
+      ],
+      [
+        "プロフィール",
+        "/index.html#about"
+      ],
+      [
+        "制作について",
+        "/index.html#concept"
+      ],
+      [
+        "FAQ",
+        "/index.html#faq"
+      ],
+      [
+        "連絡先",
+        "/index.html#contact"
+      ],
+      [
+        "EVERFLOWGENERATIVE RADIO",
+        "./"
+      ],
+      [
+        "つくるきっかけになったプレイリスト",
+        "https://soundcloud.com/ochyai/sets/nulldendria-feat-yoichi-ochiai-at-jazz-festival-takayama-2025"
+      ]
+    ],
+    "images": [],
+    "controls": [
+      [
+        "button",
+        "motion",
+        null,
+        "動きを止める"
+      ],
+      [
+        "button",
+        "play",
+        null,
+        "▶演奏をはじめる"
+      ],
+      [
+        "button",
+        "renew",
+        "新しい旋律へ",
+        "↻"
+      ],
+      [
+        "input",
+        "volume",
+        null,
+        ""
+      ],
+      [
+        "button",
+        null,
+        null,
+        "01漂うAMBIENT JAZZ"
+      ],
+      [
+        "button",
+        null,
+        null,
+        "02揺れるELECTRONIC GROOVE"
+      ],
+      [
+        "button",
+        null,
+        null,
+        "03夢を見るNOCTURNAL KEYS"
+      ],
+      [
+        "input",
+        "tempo",
+        null,
+        ""
+      ],
+      [
+        "input",
+        "density",
+        null,
+        ""
+      ],
+      [
+        "input",
+        "space",
+        null,
+        ""
+      ],
+      [
+        "input",
+        "keys",
+        null,
+        ""
+      ],
+      [
+        "input",
+        "synth",
+        null,
+        ""
+      ],
+      [
+        "input",
+        "bass",
+        null,
+        ""
+      ],
+      [
+        "input",
+        "drums",
+        null,
+        ""
+      ],
+      [
+        "input",
+        "chaos",
+        null,
+        ""
+      ]
+    ],
+    "scripts": [
+      "app.js?v=3"
+    ],
+    "counter": [],
+    "pets": []
+  },
+  "sound-apps/water/index.html": {
+    "title": "水音の庭 — 水の音でも流そうかな。",
+    "body": "本文へ移動enadorry作品記録音プロフィール制作についてFAQ連絡先動きを止める MIZU NO NIWA水の音でも、流そうかな。水滴が落ちたり、風鈴が鳴ったり。少しずつ変わる音を、作業の横に置いてみる。 水音の庭 / GENERATIVE SOUNDSCAPE ● 静寂のなかで00:00:00 ▶ 音を流してみる↻ 水滴と氷のきらめき SOUND SANCTUARYFLOWING, NEVER REPEATING YOUR SOUNDSCAPE今日は、どの音にしよう。音の景色 01 水滴の庭 02 渓流 03 雨の庭 04 波打ち際 音のバランス 水の音 WATER70% ガラス風鈴 GLASS CHIMES55% 氷のきらめき ICE CLINKS40% 景色の変化 EVOLUTIONゆっくり 全体の音量 VOLUME60% ∞ 音色をリアルタイムに生成 おやすみタイマー 無制限15分30分60分120分 再生すると、水や風鈴の音をその場でつくります。 同じ録音を繰り返すのではなく、音色や間隔、響きが少しずつ変わっていきます。流しておきたい間は、このページを開いたままにしておいてください。MIZU NO NIWA",
+    "links": [
+      [
+        "本文へ移動",
+        "#content"
+      ],
+      [
+        "enadorry",
+        "/index.html"
+      ],
+      [
+        "作品",
+        "/index.html#works"
+      ],
+      [
+        "記録",
+        "/index.html#notes"
+      ],
+      [
+        "音",
+        "/index.html#soundscape"
+      ],
+      [
+        "プロフィール",
+        "/index.html#about"
+      ],
+      [
+        "制作について",
+        "/index.html#concept"
+      ],
+      [
+        "FAQ",
+        "/index.html#faq"
+      ],
+      [
+        "連絡先",
+        "/index.html#contact"
+      ],
+      [
+        "MIZU NO NIWA",
+        "./"
+      ]
+    ],
+    "images": [],
+    "controls": [
+      [
+        "button",
+        "motion",
+        null,
+        "動きを止める"
+      ],
+      [
+        "button",
+        "play",
+        "再生",
+        "▶ 音を流してみる"
+      ],
+      [
+        "button",
+        "refresh",
+        "新しい音の景色",
+        "↻"
+      ],
+      [
+        "button",
+        null,
+        null,
+        "01 水滴の庭"
+      ],
+      [
+        "button",
+        null,
+        null,
+        "02 渓流"
+      ],
+      [
+        "button",
+        null,
+        null,
+        "03 雨の庭"
+      ],
+      [
+        "button",
+        null,
+        null,
+        "04 波打ち際"
+      ],
+      [
+        "input",
+        "water",
+        null,
+        ""
+      ],
+      [
+        "input",
+        "chime",
+        null,
+        ""
+      ],
+      [
+        "input",
+        "ice",
+        null,
+        ""
+      ],
+      [
+        "input",
+        "variation",
+        null,
+        ""
+      ],
+      [
+        "input",
+        "volume",
+        null,
+        ""
+      ],
+      [
+        "select",
+        "timer",
+        null,
+        "無制限15分30分60分120分"
+      ]
+    ],
+    "scripts": [
+      "app.js"
+    ],
+    "counter": [],
+    "pets": []
+  },
+  "counterLogic": "(()=>{\n const themes=['kasuterura-4','booru-jaypee','booru-touhoulat'];\n // Assign just one URL, so theme selection does not issue two counting requests.\n const theme=themes[Math.floor(Math.random()*themes.length)];\n document.querySelectorAll('.moe-counter-image[data-counter-src]').forEach(image=>{\n  const url=new URL(image.dataset.counterSrc);url.searchParams.set('theme',theme);image.src=url.href;\n  image.addEventListener('error',()=>{image.alt='アクセスカウンターを読み込めませんでした';},{once:true});\n });\n})();\n"
+}
