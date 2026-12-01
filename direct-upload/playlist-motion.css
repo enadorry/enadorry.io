@@ -1,0 +1,12 @@
+/* The engines draw a stationary frame when paused. Keep that frame visible. */
+html[data-still] body #visual, html[data-still] body #pet { visibility: visible; }
+html[data-still] *::after { animation: none !important; transition: none !important; }
+#copy-status { display: inline-block; }
+.queue li > a { margin-inline-end: .25em; }
+.queue li > button { min-inline-size: 2.75rem; min-block-size: 2.75rem; }
+@media (max-width: 700px) {
+  html { scroll-padding-block-end: 7.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *::after { animation: none !important; transition: none !important; }
+}
