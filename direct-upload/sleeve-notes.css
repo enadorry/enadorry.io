@@ -1,0 +1,92 @@
+/* Title, artwork and liner notes form an entry in the viewing queue. */
+.record-sheet { margin-block-end: 3rem; }
+.record-title { padding: clamp(1.5rem,4vw,3rem) 0 1.2rem; }
+.record-title nav, .source-buttons, .continue-playing { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.1rem; }
+.record-title nav { margin-bottom: 1.3rem; font-size: .9rem; }
+.record-title .genre { display: inline-block; color: var(--melon); font-size: .9rem; letter-spacing: .07em; }
+.record-title h1 { font: 760 clamp(2.35rem,6.5vw,5.6rem)/1.12 system-ui,sans-serif; letter-spacing: -.05em; margin: .1em 0; }
+.record-title > p { margin: .35rem 0; color: var(--aqua); font-size: clamp(1.1rem,2.3vw,1.55rem); }
+.sleeve.record-notes { max-width: none; }
+.record-notes h2 { margin: 0 0 .7em; font-size: clamp(1.3rem,2.8vw,2rem); line-height: 1.35; }
+.record-notes p { max-width: 68ch; line-height: 1.85; }
+.record-front { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); align-items: stretch; border-top: 2px solid var(--aqua); background: var(--panel); }
+.record-art, .portrait-mat { min-width: 0; padding: clamp(1rem,2.8vw,2rem); background: #091d1e; align-content: center; }
+.record-art figure { margin: 0; }
+.record-art img { display: block; width: 100%; height: auto; }
+.record-art figcaption { color: #bad1ca; margin-top: .7rem; font-size: .88rem; }
+.record-intro { min-width: 0; padding: clamp(1.2rem,3.3vw,2.6rem); align-content: center; }
+.record-intro .source-buttons { margin-top: 1rem; }
+.record-notes button, .record-notes select { min-height: 44px; }
+.record-data, .record-manual, .featured-record, .continue-playing, .resident-floor, .mix-surface, .sound-credit { margin-top: 2rem; padding-block: 1.15rem; border-top: 1px solid var(--line); }
+.record-data h2, .featured-record > h2 { font-size: 1.22rem; color: var(--melon); }
+.record-data dl { margin: 0; display: grid; grid-template-columns: max-content minmax(0,1fr); gap: .4rem 2rem; }
+.record-data dt { font-size: .83rem; letter-spacing: .06em; color: #b0ccc6; }
+.record-data dd { margin: 0; }
+.record-manual { display: grid; grid-template-columns: minmax(12rem,.45fr) minmax(0,1.55fr); gap: clamp(1.2rem,5vw,4rem); }
+.record-manual nav a { display: block; padding: .6rem 0; border-bottom: 1px solid var(--line); }
+.manual-item { margin: 0 0 1.2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+.manual-item h2 { font-size: 1.45rem; }
+.manual-item table { width: 100%; border-collapse: collapse; text-align: left; font-size: .94rem; }
+.manual-item :is(th,td) { padding: .45rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.manual-item th { width: 40%; }
+.continue-playing { justify-content: space-between; border-top: 2px solid var(--melon); }
+.continue-playing span { margin-right: .65rem; }
+.related-demo { display: flow-root; max-width: 54rem; }
+.related-demo img { width: min(35%,16rem); height: auto; float: left; margin: 0 1.3rem .5rem 0; }
+.related-demo h2 { margin: 0; color: var(--ink); }
+.related-demo p { margin: .4rem 0; }
+#hero-interact { display: grid; place-items: center; position: relative; width: 100%; height: clamp(15rem,28vw,22rem); margin: 0; padding: 0; background: none; border: 0; }
+#hero-interact .hero-character { grid-area: 1 / 1; width: 100%; min-height: 0; height: 100%; max-height: none; object-fit: contain; }
+#hero-interact .hero-blink { inset: auto; position: static; opacity: 0; }
+#hero-interact.is-blinking .hero-blink { opacity: 1; }
+#hero-reaction { position: absolute; top: .5rem; right: .5rem; display: none; padding: .45rem .65rem; color: var(--ink); background: var(--panel); border: 1px solid var(--line); }
+#hero-interact.is-reacting #hero-reaction { display: block; }
+#pet { position: fixed; inset: 0 auto auto 0; width: 5.5rem; pointer-events: none; z-index: 4; }
+#pet canvas { display: block; width: 100%; height: auto; }
+.pet-bubble { display: none; }
+#pet-garden { position: relative; isolation: isolate; width: 100%; height: clamp(32rem,52vw,44rem); overflow: hidden; background: #112b27; }
+.garden-landscape { position: absolute; inset: 0; background: url('/assets/gallery/garden.svg') center / 100% 100% no-repeat; pointer-events: none; }
+.garden-residents { position: absolute; inset: 0; }
+.garden-time, .garden-caption { position: absolute; inset: .75rem auto auto .85rem; color: #fff; background: #142b28d9; padding: .1rem .45rem; font-size: .8rem; }
+.garden-caption { inset: auto .85rem .75rem auto; }
+#pet-garden .garden-pet { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: center; width: var(--pet-size,60px); margin: 0; padding: 0; color: #fff; background: transparent; border: 0; border-radius: 0; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+.garden-pet canvas { display: block; width: 100%; height: auto; }
+#pet-garden .garden-pet { height: auto; }
+.garden-name { padding: .1rem .23rem; color: #fff; background: #142420d6; font-size: .73rem; line-height: 1.2; white-space: nowrap; }
+.garden-pet .sleep-sign, .garden-pet .garden-speech { position: absolute; display: none; }
+.garden-pet[data-behavior=sleep] .sleep-sign { display: block; top: 0; right: 0; color: white; text-shadow: 1px 1px #102421; font-size: .75rem; }
+.garden-pet.is-chatting .garden-speech { display: block; bottom: 100%; left: 50%; transform: translateX(-50%); width: max-content; max-width: 8rem; white-space: normal; color: var(--ink); background: var(--night); padding: .3rem; border: 1px solid var(--line); font-size: .78rem; }
+#pet-garden .garden-pet.is-dragging { cursor: grabbing; }
+.garden-guide { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; padding-block: 1rem; }
+.garden-guide p { margin-top: 0; }
+.garden-guide button { margin: .2rem .3rem .2rem 0; }
+.player-face { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); padding: clamp(1.2rem,3vw,2.5rem); align-items: start; gap: clamp(1.3rem,4vw,3rem); border-top: 2px solid var(--melon); background: var(--panel); }
+.player-face > * { min-width: 0; }
+.current-sound, .wave-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; font-variant-numeric: tabular-nums; }
+.current-sound { border-block: 1px solid var(--line); padding: .6rem 0; margin: .9rem 0; }
+.audio-notes .source-buttons button:first-child { color: #1e2a27; background: var(--melon); border-color: var(--melon); font-weight: 700; }
+.audio-notes fieldset { min-width: 0; padding: .65rem 0; border: 0; margin: 0 0 1rem; }
+.audio-notes legend { font-weight: 700; color: var(--aqua); }
+.audio-notes fieldset button { margin: .15rem .35rem .25rem 0; }
+.audio-notes fieldset button small { color: inherit; font-size: .71rem; }
+.audio-notes fieldset button[aria-pressed=true] { background: var(--aqua); border-color: var(--aqua); color: #122e2d; }
+.instrument-brand span { margin-inline-start: .45rem; font-size: .78rem; }
+.wave-display { background: #10211e; padding: .75rem; align-self: stretch; display: grid; grid-template-rows: auto minmax(5rem,1fr) auto; }
+.wave-head { font-size: .86rem; }
+.wave-display #visual { display: block; width: 100%; height: 100%; min-height: 5rem; max-height: 15rem; }
+.master-fader { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: .6rem; align-items: center; }
+.audio-notes input[type=range] { width: 100%; min-height: 32px; margin: 0; accent-color: var(--melon); }
+.mix-surface fieldset:has(input[type=range]) { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(12rem,100%),1fr)); gap: .6rem 1rem; }
+.mix-value, .mix-surface label:has(input[type=range]) { display: block; padding: .8rem; background: var(--panel); }
+.mix-value label, .mix-surface label:has(input[type=range]) > span { display: flex; align-items: baseline; flex-wrap: wrap; gap: .45rem; }
+.audio-notes output { margin-left: auto; color: var(--melon); font-variant-numeric: tabular-nums; }
+.mix-value p { display: flex; justify-content: space-between; margin: 0; color: #b2cdc4; font-size: .8rem; }
+.arrangement { display: grid; grid-template-columns: 1fr 1.5fr; gap: 1.5rem; }
+.audio-notes label:has(input[type=checkbox]) { display: inline-flex; min-height: 44px; gap: .35rem; align-items: center; margin-right: .75rem; }
+@media (max-width: 720px) {
+  .record-front, .record-manual, .player-face, .arrangement, .garden-guide { grid-template-columns: minmax(0,1fr); }
+  .record-title h1 { font-size: clamp(2.1rem,8.65vw,3.65rem); }
+  .record-data dl { grid-template-columns: 1fr; gap: 0; }
+  .record-data dd { margin: 0 0 .55rem; }
+  #pet-garden { height: 37rem; }
+}
