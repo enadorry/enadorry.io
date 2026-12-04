@@ -21,7 +21,13 @@
   const markButtons = [...document.querySelectorAll('[data-mark]')];
   const titles = new Map();
   const allowed = new Set(['/index.html','/companions.html','/local-ai.html','/interactive.html','/h2orobot.html','/underwater.html','/sound-apps/water/index.html','/sound-apps/focus/index.html']);
-  const here = location.pathname.endsWith('/') ? location.pathname+'index.html' : location.pathname;
+  // Cloudflare serves detail pages at extensionless URLs and apps at directory URLs.
+  function pagePath(path) {
+    if (path.endsWith('/')) return path + 'index.html';
+    if (allowed.has(path + '.html')) return path + '.html';
+    return path;
+  }
+  const here = pagePath(location.pathname);
   function address(button) {
     const work = button.closest('.essay');
     return work ? '/index.html#'+work.id : here;
@@ -36,7 +42,11 @@
     try {
       const entry = JSON.parse(localStorage.getItem(key));
       if (entry && typeof entry.path === 'string' && typeof entry.title === 'string' &&
-          allowed.has(entry.path.split('#')[0]) && /^\/[\w./-]+(?:#work-[1-6])?$/.test(entry.path)) saved=entry;
+          /^\/[\w./-]+(?:#work-[1-6])?$/.test(entry.path)) {
+        const [path, fragment] = entry.path.split('#');
+        const canonical = pagePath(path);
+        if (allowed.has(canonical)) saved = {title: entry.title, path: canonical + (fragment ? '#' + fragment : '')};
+      }
     } catch {}
     paint();
   }
