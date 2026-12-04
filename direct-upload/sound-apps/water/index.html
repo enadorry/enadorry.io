@@ -3,8 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>水音の庭 — 水の音でも流そうかな。</title>
 <script defer src="app.js"></script>
-<script defer src="/playlist.js"></script><link rel="stylesheet" href="/tuner.css"><script defer src="/tuner.js"></script></head><body id="home"><a class="skip" href="#content">本文へ移動</a><header class="station-bar"><a class="brand" href="/index.html">enadorry</a><nav class="rail" aria-label="ページ案内"><a href="/index.html#works">作品</a><a href="/index.html#soundscape">音</a><a href="/index.html#notes">記録</a><a href="/index.html#about">人物</a><a href="/index.html#concept">つくること</a><a href="/index.html#faq">FAQ</a><a href="/index.html#contact">連絡先</a></nav><button id="motion">動きを止める</button></header><main id="content"><header class="detail-title"><p>サウンドアプリ</p><h1>水音の庭</h1><p>水の音でも、流そうかな。</p><nav><a href="/index.html#journey">鑑賞順に戻る</a>
-<a href="/index.html#soundscape">音の庭に戻る</a></nav></header><div class="reader"><section class="module"><div class="water-label">
+<script defer src="/playlist.js"></script><link rel="stylesheet" href="/reading.css"><script defer src="/reading.js"></script></head><body id="home"><a class="skip" href="#content">本文へ移動</a><div class="binding"><aside class="margin"><a class="imprint" href="/index.html">enadorry.dev</a><nav class="rail" aria-label="目次"><a href="/index.html#works">作品</a><a href="/index.html#journey">鑑賞順</a><a href="/index.html#soundscape">音</a><a href="/index.html#notes">記録</a><a href="/index.html#about">人物</a><a href="/index.html#concept">つくること</a><a href="/index.html#faq">FAQ</a><a href="/index.html#contact">連絡先</a></nav><button id="motion">動きを止める</button><a id="resume" hidden>しおりを開く</a></aside><main id="content"><header class="mast detail"><p>サウンドアプリ</p><h1>水音の庭</h1><p>水の音でも、流そうかな。</p><button data-mark type="button">しおりを挟む</button></header><article class="manuscript"><div class="water-label">
 <a href="./" aria-label="水音の庭">MIZU NO NIWA</a><p>水滴が落ちたり、風鈴が鳴ったり。<br>少しずつ変わる音を、作業の横に置いてみる。</p><div class="current-sound">
 <span id="sceneLabel">水滴と氷のきらめき</span><span id="elapsed">00:00:00</span>
 </div><div class="source-buttons">
@@ -19,7 +18,8 @@
 <button data-scene="1" aria-pressed="false">03　雨の庭</button>
 <button data-scene="2" aria-pressed="false">04　波打ち際</button>
 </fieldset><label>おやすみタイマー <select id="timer"><option value="0">無制限</option><option value="15">15分</option><option value="30">30分</option><option value="60">60分</option><option value="120">120分</option></select></label><p id="message" role="status">再生すると、水や風鈴の音をその場でつくります。</p>
-</div></section><section class="module"><h2>素材ごとの音量</h2>
+</div>
+<h2>素材ごとの音量</h2>
 <fieldset><legend>音のバランス</legend>
 
 <label><span>水の音 <small>WATER</small><output id="waterOut" for="water">70%</output></span><input id="water" type="range" min="0" max="100" value="70"></label>
@@ -28,6 +28,8 @@
 <label><span>景色の変化 <small>EVOLUTION</small><output id="variationOut" for="variation">ゆっくり</output></span><input id="variation" type="range" min="0" max="100" value="35"></label>
 <label><span>全体の音量 <small>VOLUME</small><output id="volumeOut" for="volume">60%</output></span><input id="volume" type="range" min="0" max="100" value="60"></label>
 
-</fieldset></section><section class="module"><h2>音のしくみ</h2>
+</fieldset>
+<h2>音のしくみ</h2>
 <span>∞ 音色をリアルタイムに生成</span>
-<p>同じ録音を繰り返すのではなく、音色や間隔、響きが少しずつ変わっていきます。<br>流しておきたい間は、このページを開いたままにしておいてください。</p></section></div></main></body></html>
+<p>同じ録音を繰り返すのではなく、音色や間隔、響きが少しずつ変わっていきます。<br>流しておきたい間は、このページを開いたままにしておいてください。</p></article><nav class="return"><a href="/index.html#journey">鑑賞順に戻る</a>
+<a href="/index.html#soundscape">音の庭に戻る</a></nav><div class="colophon"></div></main></div><p id="mark-status" class="sr-only" role="status"></p></body></html>
