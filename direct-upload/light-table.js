@@ -91,7 +91,8 @@
     if (!viewer.open) {
       if (event.shiftKey && event.key.toLowerCase()==='g' && !document.querySelector('dialog[open]')) {
         event.preventDefault();
-        openViewer(0,document.activeElement);
+        const station = document.querySelector('[data-station][aria-pressed="true"]');
+        openViewer(Number(station?.dataset.station || 0),document.activeElement);
       }
       return;
     }
