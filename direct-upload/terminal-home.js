@@ -16,7 +16,7 @@ const scenes=[
 ['Solid State','#d0d9ff','split','Eight vertices turn in three dimensions.','mesh --rotate'],
 ['Paper Tape','#f6d397','banner','Punched tape carries a message across the screen.','tty --feed']
 ];
-const works=[['Companion Walk Prompts','https://prompt.sanpo.enadorry.dev/'],['Character Prompts','https://prompt.character.enadorry.dev/'],['Underwater Robot','https://enadorry.dev/h2orobot.html'],['Interactive Experiments','https://enadorry.dev/interactive.html'],['Character Garden','https://enadorry.dev/companions.html'],['Local AI','https://enadorry.dev/local-ai.html'],['Sound Garden','https://enadorry.dev/sound-apps/water/index.html'],['Journal','https://note.com/enadorry']];
+const works=[['Companion Walk Prompts','https://character.sanpo.enadorry.dev/'],['Character Prompts','https://character.prompt.enadorry.dev/'],['Underwater Robot','https://enadorry.dev/h2orobot.html'],['Interactive Experiments','https://enadorry.dev/interactive.html'],['Character Garden','https://enadorry.dev/companions.html'],['Local AI','https://enadorry.dev/local-ai.html'],['Sound Garden','https://enadorry.dev/sound-apps/water/index.html'],['Journal','https://note.com/enadorry']];
 const $=s=>document.querySelector(s), num=i=>String(i+1).padStart(2,'0'),tau=Math.PI*2;
 function art(id,t,w=80,h=25){
  const rows=Array.from({length:h},()=>Array(w).fill(' '));
@@ -186,10 +186,31 @@ $('.shell').onsubmit = event => {
  ]);
  $('#out').textContent = replies.get(command) ?? 'Command not found. Type help to see available commands.';
 };
-const digits = $('#digits'), counterState = $('#counter-state');
-digits.onload = () => {counterState.hidden = true};
-digits.onerror = () => {digits.hidden = true;counterState.textContent = 'counter offline'};
-digits.src = 'https://count.getloli.com/@Enadorry?theme=green&padding=7&darkmode=0';
+const digitShapes = [
+ [' _ ','| |','|_|'], ['   ','  |','  |'], [' _ ',' _|','|_ '],
+ [' _ ',' _|',' _|'], ['   ','|_|','  |'], [' _ ','|_ ',' _|'],
+ [' _ ','|_ ','|_|'], [' _ ','  |','  |'], [' _ ','|_|','|_|'],
+ [' _ ','|_|',' _|']
+];
+async function loadVisits() {
+ const display = $('#digits'), status = $('#counter-state');
+ try {
+  const response = await fetch('https://count.getloli.com/record/@Enadorry', {
+   cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout(12000)
+  });
+  if (!response.ok) throw new Error('Counter unavailable');
+  const {name, num} = await response.json();
+  if (name !== 'Enadorry' || !Number.isSafeInteger(num) || num < 0) throw new Error('Invalid counter');
+  const digits = Array.from(String(num).padStart(7,'0'), digit => digitShapes[Number(digit)]);
+  display.textContent = [0,1,2].map(row => digits.map(shape => shape[row]).join(' ')).join('\n');
+  display.parentElement.setAttribute('aria-label', num + ' total visits. View counter statistics');
+  status.hidden = true;
+  display.hidden = false;
+ } catch {
+  status.textContent = 'counter offline';
+ }
+}
+loadVisits();
 select(fromHash());setInterval(()=>{if(!paused&&!document.hidden&&!dialog.open){time+=.1;draw()}},100);
 
 }
