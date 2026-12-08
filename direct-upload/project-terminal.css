@@ -1,0 +1,17 @@
+:root{
+  color-scheme:dark;--ink:#d6e2d8;--accent:#9df9ad;--paper:#000;--rule:#304636;--soft:#0b150d;--pink:#152719;
+  background:#000;color:var(--ink);font-family:Consolas,"Courier New","Yu Gothic",monospace
+}
+body{background:#000}.top{background:#000}.brand,.detail h1,h2,.viewer-head h2{font-family:inherit;font-style:normal}
+.brand{color:var(--accent)}.rail a:hover,.back a:hover{text-decoration:underline}
+button:not(.garden-pet),select,input[type=search]{border-radius:0;background:#030904;color:var(--ink);border-color:var(--rule)}
+button:not(.garden-pet):hover,button.selected:not(.garden-pet),button[aria-pressed=true]:not(.garden-pet){background:#152719;color:var(--accent);border-color:var(--accent)}
+:focus-visible{outline-color:var(--accent)}.skip:focus{background:#000}
+.detail{max-width:none;display:grid;grid-template-columns:minmax(0,3fr) minmax(17rem,2fr);column-gap:5%;align-content:center;border-bottom:1px solid var(--rule);padding:clamp(24px,5vw,72px) 0 20px}
+.detail>:not(.tty-art){grid-column:1}.detail .tty-art{grid-column:2;grid-row:1/span 5;align-self:center;justify-self:center;max-width:100%;margin:0;color:var(--accent);font:clamp(12px,1.55vw,22px)/1.12 Consolas,"Courier New",monospace}
+.detail .tty-path,.terminal-command label{font-size:.83rem;letter-spacing:.04em;color:var(--accent)}
+.detail h1{font-size:clamp(2.3rem,5.7vw,5rem);line-height:1.1;color:var(--accent);margin:.25em 0}
+.detail p{margin:.3rem 0}.detail .actions{margin-top:1rem}
+.terminal-command{border-block-end:1px dashed var(--rule);padding:.75rem 0}.terminal-command form{display:flex;align-items:center;gap:.65rem}.terminal-command input{background:#000;color:var(--ink);border:0;min-width:0;flex:1;font:inherit}.terminal-command output{display:block;white-space:pre-wrap;color:var(--accent);overflow-wrap:anywhere}.terminal-command output:not(:empty){padding:.8rem 0}.terminal-command output a{display:block;width:fit-content}
+.folio{align-items:start}.passage,.manual-item{border:1px solid var(--rule);background:#030704}.passage h2,.manual-item h2{font-size:clamp(1.35rem,2.4vw,2.2rem);color:var(--accent)}.passage h2::before{content:'> ';color:#79957f}.drop{background:#16351c;color:var(--accent)}.back{border-top:1px dashed var(--rule)}dialog{background:#030704}dialog::backdrop{background:#000c}.foot #digits{display:block;font:12px/1 Consolas,monospace;white-space:pre;margin:.25rem 0}.foot #digits[hidden]{display:none}
+@media(max-width:700px){.detail{display:flex;flex-direction:column;align-items:flex-start}.detail .tty-art{align-self:flex-start;margin:18px 0 4px;font-size:13px}.terminal-command label{font-size:.75rem}.top .brand{margin-right:auto}}
