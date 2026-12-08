@@ -174,7 +174,7 @@ $('.shell').onsubmit = event => {
  }
  if(command==='ascii' || command.startsWith('ascii ')){showGlyph(command.slice(5).trim());return}
  if(command==='visits'){
-  $('#out').textContent='Site visit counter ↓';
+  $('#out').textContent='';
   $('#visits').focus();
   return;
  }
