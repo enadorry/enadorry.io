@@ -178,8 +178,9 @@ $('.shell').onsubmit = event => {
   $('#visits').focus();
   return;
  }
+ if(command==='sl'){runSteamLocomotive($('#out'),()=>paused);return}
  const replies = new Map([
-  ['help','ls                 list projects\nwhoami             show profile\nvisits             show site visit counter\nsudo apt enadorry   unpack the portfolio\nascii              browse the print archive\nascii cat          print the night-shift cat\nclear              clear output'],
+  ['help','sl                 steam locomotive\nls                 list projects\nwhoami             show profile\nvisits             show site visit counter\nsudo apt enadorry   unpack the portfolio\nascii              browse the print archive\nascii cat          print the night-shift cat\nclear              clear output'],
   ['ls',works.map(([name],i)=>num(i)+'  '+name).join('\n')],
   ['whoami','enadorry / egawa shuuhei\nI build things that spark my curiosity.'],
   ['clear','']
