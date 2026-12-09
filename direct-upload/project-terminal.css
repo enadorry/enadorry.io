@@ -17,3 +17,5 @@ button:not(.garden-pet):hover,button.selected:not(.garden-pet),button[aria-press
 @media(max-width:700px){.detail{display:flex;flex-direction:column;align-items:flex-start}.detail .tty-art{align-self:flex-start;margin:18px 0 4px;font-size:13px}.terminal-command label{font-size:.75rem}.top .brand{margin-right:auto}}
 
 .sl-track{width:100%;overflow:hidden;color:var(--accent,var(--ink));padding-block:8px}.sl-track pre{margin:0;width:max-content;text-align:left;white-space:pre;color:inherit;font:clamp(10px,2.3vw,15px)/1.1 Consolas,"Courier New",monospace}
+
+.ascii-show{container-type:inline-size;padding:10px 0}.ascii-show pre{margin:0 0 10px;color:var(--accent,var(--ink));font:clamp(6px,2.48cqw,18px)/1 Consolas,"Courier New",monospace;white-space:pre;text-align:left}
