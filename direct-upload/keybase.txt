@@ -1,0 +1,81 @@
+==================================================================
+https://keybase.io/enadorry
+--------------------------------------------------------------------
+
+I hereby claim:
+
+  * I am an admin of https://enadorry.dev
+  * I am enadorry (https://keybase.io/enadorry) on keybase.
+  * I have a public key with fingerprint 8350 B68B F0EC BD48 C64C  F745 5740 9920 E346 1180
+
+To do so, I am signing this object:
+
+{
+  "body": {
+    "key": {
+      "eldest_kid": "01013db7f91cec2b2bf46116f9db01e831c92fb98dc90c6128811f4d62dc917639a60a",
+      "fingerprint": "8350b68bf0ecbd48c64cf74557409920e3461180",
+      "host": "keybase.io",
+      "key_id": "57409920e3461180",
+      "kid": "01013db7f91cec2b2bf46116f9db01e831c92fb98dc90c6128811f4d62dc917639a60a",
+      "uid": "08a27741421f8607ab4ba88d57709f19",
+      "username": "enadorry"
+    },
+    "merkle_root": {
+      "ctime": 1797946748,
+      "hash_meta": "4a4b4bf13d374369a780efc7be13c481b74c7ea4bf7b82e43f45484974cb0732",
+      "seqno": 27946000
+    },
+    "revoke": {
+      "sig_ids": [
+        "c765049cf20ead110790db70ef4e5dfd3c66b411d760bd3a877a3486ae76c17e0f"
+      ]
+    },
+    "service": {
+      "hostname": "enadorry.dev",
+      "protocol": "https:"
+    },
+    "type": "web_service_binding",
+    "version": 1
+  },
+  "ctime": 1797946751,
+  "expire_in": 157680000,
+  "prev": "4abc8cca14fea6dc5223ab948871c6b98646777b59fc463e3e17829bf4cdbffe",
+  "seqno": 6,
+  "tag": "signature"
+}
+
+which yields the signature:
+
+-----BEGIN PGP MESSAGE-----
+Version: Keybase OpenPGP v2.1.17
+Comment: https://keybase.io/crypto
+
+yMKyAnicrZN7iFRVHMdny1Yc10UJMaIHc43McXHPuefc85gSKeif2qSMNsHHcJ47
+t5mdO3vv3XEHm1oqKsSCktVAegkFlZUJq0iL1Ra0sQRlsWFLGBJK+QhCI4ke525F
+IP3ZX5f7O9/f9/c9n3POR4suz+U7Dn3fe8vI20dv7ZiebA7nqsX2w9s8GemWV9rm
+Vc3cx9S0SdJyNdReyQMQQKQltRwqo3zpS4sJhMRyLQE0DEHFfSs504oDRaDPGIQW
+a+K7AqQEcUGA8Ho8G9YHTNyIw3rqbBkKgCRMWmCU1JgpgpWlOAgoBpz7wKBsCgOu
+sRIlWYcLJ0ViVoeRq7mf8ly8/9D/z7mH/7JjwqcUQ+xDywigQmIpGNMBpYBbyDNh
+YuK6GDRObepCR3Hc8to93qCJqzVTjqMozeCqNMwkkHLKMaGYuQ2KpFIeNKlwnVhg
+52xddEQxIlxQBoxVVBqIFGZQUqyocSJLJfMNRhYHmGHuyhJQ5LsciRmqR17Jz/wB
+AC5CbJpR1WTTk3DAcUu80kZPURIAzJV18ISGEFAOHC83DZtAW40UIRJDqCkBUiPB
+KBUIMyIMJQpSA6y3uZ1Ni5uhmjPPDuoSAKu1abpIjThKIxXV3EolTRtJKQOTthqZ
+dKuR5b9NyjKsa3dNXEfTxEkY1R0op7yEWQB7PDPSCGNTDjNFQAlzGwXZHDcugygV
+U0pAbI0gWgW+j4TkmDEKFXFnTpwLpTLgVmGCDDKQMp+7G6K0tNb8C5G4mGLAWTpw
+dZEOx8ZrT76/aV6uI5/rvOKy7Pnk8gsW//OoVi2d/4f+rXOqqN/oP14d8xeM9d+B
+2AZx6PyX04Xd48WpRz4Z+KLznq+PLJOFWdW3tm/fdeLih+uKe5a8+dlbp2qz3esn
+00XzJk4URnfMX3ziq4/HPx2ZenFkyZqzQwtv3zezvFPyl7YWwM8X76dPprueW3nD
+5P7KufzLz6Lpwytm1kbvDi5/4carRn85fvjqaHPXzt6jrffO7l4TnTy1fuWZvj0/
+5T/Y3v18YXv75utXPEbIjtHTq44t6z/z3TtXHuw9j9vmx5MXrrn7oXMHTM+r9137
+6N47u2BlV8GTT828fvCJ2Z2/N0//sH/hbVsefPrY2Cv3BrV1XbkLd32bXzo+8fhr
+DzzzTas49OtNE3sPbPi8+0/n931n
+=UGy7
+-----END PGP MESSAGE-----
+
+And finally, I am proving ownership of this host by posting or
+appending to this document.
+
+View my publicly-auditable identity here: https://keybase.io/enadorry
+
+==================================================================
