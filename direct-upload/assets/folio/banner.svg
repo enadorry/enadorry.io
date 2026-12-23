@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="40" viewBox="0 0 200 40">
+<title>enadorry.dev</title>
+<rect width="200" height="40" fill="#fff"/>
+<path fill="#bfff85" d="M152 0h48v40h-48z"/>
+<path fill="#a5eff7" d="M152 24h48v16h-48z"/>
+<path fill="none" stroke="#00735d" stroke-width=".65" d="M152 0v40m8-40v24m8-24v24m8-24v24m8-24v24m8-24v24m-40 0h48m-48-8h48m-48-8h48m-48 29q12-11 24-5t24-3m-48 4q12-9 24-3t24 3m-48-2q14-1 24 3t24 2"/>
+<path fill="#00735d" d="M150 22h4v4h-4z"/>
+<rect fill="none" stroke="#00735d" stroke-width="1" x=".5" y=".5" width="199" height="39"/>
+<g transform="translate(5.5,5.5) scale(.72)" color="#111">
+  <g stroke="currentColor" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-23 20 20)">
+    <path d="M34.7 19.8C34.7 11.7 28.2 5 20 5S5 11.7 5 20s6.7 15 15 15c6.1 0 11.3-3.6 13.6-8.7h-14a6.3 6.3 0 1 1 5-10.8"/>
+    <path d="M19.3 19.8h15.4"/>
+  </g>
+</g>
+<text x="39" y="25.6" fill="#101111" font-size="17" font-weight="bold" font-family="Arial, Helvetica, sans-serif" letter-spacing="-.8">enadorry.dev</text>
+</svg>

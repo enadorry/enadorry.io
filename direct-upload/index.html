@@ -1,4 +1,238 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>enadorry.dev / Terminal</title><style>
-*{box-sizing:border-box}html{color-scheme:dark}body{background:#000;color:#d4dad6;font:14px/1.6 "Cascadia Mono",Consolas,"Yu Gothic",monospace;margin:0}button,input,select{font:inherit}button,select{cursor:pointer;background:#000;color:inherit;border:1px solid #414943;padding:.4rem .7rem}button:hover,a:hover,select:hover{color:white;border-color:currentColor}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #f1ffa9;outline-offset:3px}header,main{width:min(1260px,94%);margin:auto}header{display:flex;align-items:center;gap:10px;padding:16px 0;border-bottom:1px solid #333;flex-wrap:wrap}header b{margin-right:auto;letter-spacing:.08em}main{padding:4vh 0}header small,.meta,.line,footer{font-size:12px;letter-spacing:.07em}.meta{display:flex;justify-content:space-between;color:var(--ink);border-bottom:1px dashed var(--dim);padding:10px 0}.stage{display:grid;grid-template-columns:2fr 3fr;align-items:center;min-height:400px;gap:3%;padding:3% 0}.copy{z-index:1}h1{font-size:clamp(2.4rem,5vw,5.5rem);letter-spacing:-.095em;line-height:.97;margin:.25em 0 .32em;color:var(--ink)}.line{color:var(--ink)}pre{white-space:pre;margin:0;color:var(--ink);font:14px/1 Consolas,"Courier New",monospace;text-align:center}figure{min-width:0;margin:0;overflow:hidden}figcaption{border-top:1px solid var(--dim);margin-top:12px;padding-top:6px;font-size:11px;color:var(--ink);letter-spacing:.08em}.index{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--dim)}a{color:inherit;text-decoration:none}.index a{border-bottom:1px solid var(--dim);padding:12px 6px}.index span{color:var(--ink);margin-right:.6em}.shell{display:flex;gap:.6em;align-items:center;border-bottom:1px dashed var(--dim);padding:12px 0;color:var(--ink)}input{background:transparent;border:0;color:inherit;min-width:0;flex:1}output{white-space:pre-wrap}.reverse .stage{grid-template-columns:3fr 2fr}.reverse figure{order:-1}.banner .stage{display:flex;flex-direction:column;align-items:stretch}.banner .copy{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}.banner h1{font-size:clamp(2rem,4vw,4rem)}.banner figure{padding:1rem 0}.files .stage{grid-template-columns:1fr 1fr}.files .index{grid-template-columns:1fr}.files .board{display:grid;grid-template-columns:2fr 1fr;gap:3%}.files .stage{display:flex;flex-direction:column;align-items:stretch}.files .index{align-content:center}.files h1{font-size:clamp(2.5rem,4vw,4rem)}footer{color:#999;margin-top:1rem}dialog{background:#000;color:#ddd;border:1px solid #69726c;width:min(1100px,94vw);max-height:86vh}dialog::backdrop{background:#000b}.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:10px}.tile{text-align:left;padding:12px}.tile pre{font-size:8px;line-height:8px;padding:6px;overflow:hidden}.tile small{display:block;color:#aaa}.tile strong{display:block;margin:6px 0}.tile[aria-current=true]{border-color:#fff}@media(max-width:720px){main{padding:12px 0}.stage,.reverse .stage,.files .board,.files .stage,.banner .stage{display:flex;flex-direction:column;align-items:stretch;gap:10px;min-height:0;padding:16px 0}.reverse figure{order:0}.index,.files .index{grid-template-columns:repeat(2,1fr)}header{gap:6px}header b{width:100%}.banner .copy{display:block}figure{margin:10px 0}.meta{font-size:10px}h1{font-size:3rem}}
-.host{display:block;margin-left:2.25em;color:var(--ink);font-size:11px;overflow-wrap:anywhere}.index{align-items:stretch}.index a{min-width:0}#out{white-space:pre-wrap;color:var(--ink);line-height:1.6}#out:not(:empty){padding:14px 0}.stamp{text-align:left;margin:1em 0}.modules{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:8px}.modules a{text-decoration:underline;text-underline-offset:4px}.installer{border:1px solid var(--dim);margin:8px 0;white-space:normal}.installhead{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px dashed var(--dim)}.installbody{display:grid;grid-template-columns:3fr 2fr;gap:16px;padding:14px}.installbody>div{min-width:0}.installbody progress{accent-color:var(--ink);width:100%;height:8px}.feed{text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.45;min-height:9em;padding-top:8px}.proof{align-self:center;text-align:center}.proof small{display:block;margin-top:9px}.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:8px;margin-top:10px}.shelf button{color:var(--ink);padding:14px}.shelf pre{height:9em;text-align:center}.modules{margin-bottom:12px}@media(max-width:600px){.installbody{grid-template-columns:1fr}.proof{border-top:1px dashed var(--dim);padding-top:12px}} .visits{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 0;border-bottom:1px dashed var(--dim);color:var(--ink)}.visits img{display:block;max-width:100%;height:28px;object-fit:contain}.visits [hidden]{display:none}.console{margin-top:18px;border:1px solid var(--dim);padding:0 14px}.console .shell{display:block;border:0;padding:0}.console .visits{padding:10px 0;gap:12px}.command-line{display:flex;align-items:center;gap:.6em;padding:10px 0}.console .visits img{max-width:min(100%,42vw);height:24px;object-fit:contain}.console:focus-within{border-color:var(--ink)}#visits a{min-width:0;max-width:100%;overflow-x:auto}#digits{margin:0;text-align:left;font:clamp(11px,2.6vw,16px)/1 Consolas,"Courier New",monospace;white-space:pre;color:var(--ink)}.sl-track{width:100%;overflow:hidden;color:var(--accent,var(--ink));padding-block:8px}.sl-track pre{margin:0;width:max-content;text-align:left;white-space:pre;color:inherit;font:clamp(10px,2.3vw,15px)/1.1 Consolas,"Courier New",monospace}.ascii-show{container-type:inline-size;padding:10px 0}.ascii-show pre{margin:0 0 10px;color:var(--accent,var(--ink));font:clamp(6px,2.48cqw,18px)/1 Consolas,"Courier New",monospace;white-space:pre;text-align:left}</style><header><b>enadorry.dev <small>/ terminal</small></b><button id="catalog">Themes</button><select id="choose" aria-label="Terminal theme"></select><button id="motion"></button></header><main><div class="meta"><span id="path"></span><span id="channel"></span></div><div class="board"><section class="stage"><div class="copy"><div class="line" id="prompt"></div><h1>enadorry<span style="opacity:.5">.dev</span></h1><p>I build things that spark my curiosity.</p><small id="log"></small></div><figure><pre id="screen" aria-hidden="true"></pre><figcaption id="caption"></figcaption></figure></section><nav class="index" aria-label="Projects"></nav></div><section class="console" aria-label="Interactive terminal"><form class="shell"><section class="visits" id="visits" tabindex="-1" aria-label="Site visit counter"><span>guest:~ $ visits</span><a href="https://count.getloli.com/view/@Enadorry" aria-label="View counter statistics"><pre id="digits" aria-hidden="true" hidden></pre></a><small id="counter-state" role="status">connecting…</small></section><div class="command-line"><label for="cmd">guest:~ $</label><input id="cmd" list="commands" placeholder="Try: sudo apt enadorry" aria-label="Terminal command" autocomplete="off" spellcheck="false"><button>Run ↵</button></div></form><datalist id="commands"><option value="sudo apt enadorry"><option value="ascii"><option value="ascii cat"><option value="help"></datalist><div id="out" aria-label="Command output"></div></section><footer><a href="/classic.html">Classic portfolio ↗</a> &nbsp; / &nbsp; egawa shuuhei &nbsp; / &nbsp; <a href="https://github.com/enadorry">GitHub ↗</a> &nbsp; <a href="https://keybase.io/enadorry" rel="me">Keybase ↗</a> &nbsp; <a href="/keybase.txt">keybase.txt</a> &nbsp; <a href="mailto:enadorry@enadorry.dev">Mail ↗</a></footer></main><dialog><div class="head"><b>Choose a terminal theme</b><button id="close">Close ×</button></div><div class="grid"></div></dialog>
-<script src="/ascii-shows.js"></script><script src="/steam-locomotive.js"></script><script src="/terminal-home.js"></script></html>
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>enadorry — えなどりのポートフォリオ</title>
+<meta name="description" content="えなどりの制作記録。UnityとESP32で動かす水中ロボット、DJ・VJアプリ、AIと一緒につくった実験やゲームを紹介しています。">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://enadorry.dev/">
+<meta property="og:title" content="enadorry — Portfolio">
+<meta property="og:description" content="水中ロボットから、音と映像、AIと一緒につくったアプリまで。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://enadorry.dev/">
+<meta property="og:image" content="https://enadorry.dev/assets/folio/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/folio/mark.svg">
+<link rel="preload" href="/assets/fonts/geist-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/portfolio.css">
+<script src="/surface.js" defer></script>
+<script src="/ascii-shows.js" defer></script>
+<script src="/steam-locomotive.js" defer></script>
+<script src="/portfolio.js" defer></script>
+<noscript><style>.inline-terminal,.filters,.more-holder,.art-controls,.instrument,.language,#menu-toggle,#navigation,.train-link,#show-banner,[data-copy],#projects,#extra-list{display:none!important}.static-works{display:grid;gap:16px}.static-works a{display:block;border-bottom:1px solid #ddd;padding:12px 0}.static-works a:after{content:" ↗"}</style></noscript>
+</head>
+<body id="home">
+<a class="skip" href="#content" data-en="Skip to the content">本文へ移動</a>
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6.5-6.5L19 12l-6.5 6.5"/></symbol>
+<symbol id="i-diag" viewBox="0 0 24 24"><path d="M5.5 18.5l13-13M6 5.5h12.5V18"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15m-6.5-6.5L12 19l6.5-6.5"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V5m-6.5 6.5L12 5l6.5 6.5"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.3 10.7A7.8 7.8 0 1 1 6.6 18M4 5v6h6"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="3.6" stroke-linecap="butt" d="M8.4 5v14M15.6 5v14"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.8 19 12 7 19.2Z"/></symbol>
+<symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 5 6.8 6.7L4 18.5m9-.3h7" stroke-width="2.15"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.2" ry="9"/><path d="M3 12h18"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m5.5 5.5 13 13m0-13-13 13"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M4 15V6a2 2 0 0 1 2-2h9"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5.25 5.25L20 6.5"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="m10.5 6.5 2-2a5 5 0 0 1 7 7l-3.2 3.2a5 5 0 0 1-7 0m4.2 2.8-2 2a5 5 0 1 1-7-7l3.2-3.2a5 5 0 0 1 7 0"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h9m4 0h5"/><circle cx="10" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></symbol>
+<symbol id="i-move" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3m14-6 3 3-3 3"/></symbol>
+<symbol id="i-github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.5 21.6c.6.1.8-.2.8-.5v-2.1c-3.4.7-4.1-1.4-4.1-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.6-1.4-5.6-6A4.5 4.5 0 0 1 5.9 7.4c-.1-.3-.6-1.6.1-3.3 0 0 1-.3 3.5 1.3a12.4 12.4 0 0 1 6.3 0c2.4-1.6 3.4-1.3 3.4-1.3.7 1.7.3 3 .2 3.3a4.5 4.5 0 0 1 1.2 3.2c0 4.7-2.9 5.7-5.6 6 .4.4.8 1.1.8 2.2V22c0 .3.2.6.8.5A11.1 11.1 0 0 0 12 .9Z" transform="translate(-.7 .15) scale(1.02 .99)"/></symbol>
+</svg>
+<header class="top wrap">
+<a href="#home" aria-label="enadorry.dev" class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+  <g stroke="currentColor" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-23 20 20)">
+    <path d="M34.7 19.8C34.7 11.7 28.2 5 20 5S5 11.7 5 20s6.7 15 15 15c6.1 0 11.3-3.6 13.6-8.7h-14a6.3 6.3 0 1 1 5-10.8"/>
+    <path d="M19.3 19.8h15.4"/>
+  </g>
+</svg>enadorry.dev</a>
+<nav id="navigation" aria-label="Menu"><a href="#works">Works</a><a href="#about">About</a><a href="#notes">Notes</a><a href="#links">Links</a></nav>
+<div class="top-tools">
+<button type="button" class="language" id="language" aria-label="Switch to English" lang="en"><svg class="ic i-globe" aria-hidden="true"><use href="#i-globe"/></svg><span>EN</span></button>
+<a class="term-button" href="/terminal.html" data-terminal><svg class="ic i-terminal" aria-hidden="true"><use href="#i-terminal"/></svg>Terminal</a>
+<button type="button" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><i></i><i></i></button>
+</div></header>
+<main id="content">
+<section class="intro wrap" aria-labelledby="hero-title">
+<div class="personal">
+<p class="role">Creative Developer</p>
+<h1 id="hero-title">enadorry</h1>
+<p class="lead" data-en="I’m Shuhei. I build underwater robots, experiment with sound and visuals, and make apps with AI.">えなどりです。Unityで<span class="phrase">水中ロボットを</span><span class="phrase">動かしたり、</span><br class="wide">AIと一緒にアプリやゲームを<span class="phrase">つくったりしています。</span></p>
+<div class="actions">
+<a class="pill" href="#works"><span data-en="See my work">作品を見る</span><svg class="ic i-down" aria-hidden="true"><use href="#i-down"/></svg></a>
+<a class="text-link" href="https://github.com/enadorry" rel="me noopener" target="_blank"><svg class="ic i-github" aria-hidden="true"><use href="#i-github"/></svg>GitHub<svg class="ic i-diag" aria-hidden="true"><use href="#i-diag"/></svg></a>
+</div>
+</div>
+<figure class="exhibit">
+<noscript><img src="/assets/folio/still.webp" alt="青緑の曲面と粒子、波形を組み合わせたグラフィック" width="1000" height="629" style="height:auto"></noscript>
+<div id="instrument" class="instrument">
+<div class="main-art" tabindex="0" role="group" aria-label="波の立体。ドラッグまたは矢印キーで回転" data-aria-en="Wave sculpture. Drag or use arrow keys to rotate."><canvas aria-hidden="true" id="surface"></canvas><canvas aria-hidden="true" id="strand" hidden></canvas></div>
+<div class="current"><canvas id="particles" aria-hidden="true"></canvas></div>
+<div class="loop"><canvas id="orbit" aria-hidden="true"></canvas></div>
+<div class="pulse"><canvas id="scope" aria-hidden="true"></canvas></div>
+<div class="frame-x"></div><div class="frame-y"></div><div class="frame-z"></div>
+<span id="split-x" class="handle" role="slider" tabindex="0" aria-label="左右の幅" data-aria-en="Main artwork width" aria-valuemin="38" aria-valuemax="80" aria-valuenow="66"></span>
+<span id="split-y" class="handle" role="slider" tabindex="0" aria-label="粒子の高さ" data-aria-en="Particle panel height" aria-orientation="vertical" aria-valuemin="22" aria-valuemax="74" aria-valuenow="45"></span>
+<span id="split-z" class="handle" role="slider" tabindex="0" aria-label="波の高さ" data-aria-en="Sculpture height" aria-orientation="vertical" aria-valuemin="40" aria-valuemax="90" aria-valuenow="82"></span>
+</div>
+<figcaption class="art-controls">
+<span><svg class="ic i-move" aria-hidden="true"><use href="#i-move"/></svg><span data-en="Drag to explore">ドラッグで動かす</span></span>
+<div>
+<button id="art-reset" aria-label="初期位置に戻す" data-aria-en="Reset artwork" title="初期位置に戻す"><svg class="ic i-reset" aria-hidden="true"><use href="#i-reset"/></svg></button>
+<button id="motion-toggle" aria-label="動きを止める"><svg class="ic i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="ic i-play" aria-hidden="true"><use href="#i-play"/></svg></button>
+</div>
+</figcaption>
+</figure>
+</section>
+<section id="works" class="works wrap">
+<div class="works-top"><h2>Works</h2>
+<div class="filters" role="group" aria-label="作品の絞り込み" data-aria-en="Filter projects">
+<button data-filter="all" aria-pressed="true" data-en="All">すべて</button>
+<button data-filter="ai" aria-pressed="false" data-en="Made with AI">AIと制作</button>
+<button data-filter="app" aria-pressed="false" data-en="Apps">アプリ</button>
+<button data-filter="web" aria-pressed="false">Web</button>
+<button data-filter="robot" aria-pressed="false" data-en="Robotics">ロボット</button>
+</div></div>
+<p role="status" class="sr" id="filter-status"></p>
+<noscript><div class="static-works">
+<a href="/h2orobot">H2OROBOT</a><a href="https://chemistry-pairs.enadorry-2009.chatgpt.site/">化学ペア</a>
+<a href="https://github.com/enadorry/Wavecue">Wavecue</a><a href="https://character.sanpo.enadorry.dev/">Companion Walk</a><a href="https://character.prompt.enadorry.dev/">Character Prompts</a>
+<a href="/classic.html#works">作品一覧</a></div></noscript>
+<div class="project-grid" id="projects"><article data-kind="robot app"><button type="button" class="project" aria-haspopup="dialog" data-open="h2o"><div class="cover cover-h2o"><img width="1200" height="780" src="/assets/folio/h2o.svg" alt="" loading="eager" decoding="sync"></div><div class="title-row"><span class="work-title">H2OROBOT</span><svg class="ic i-diag" aria-hidden="true"><use href="#i-diag"/></svg></div><p class="description" data-en="A smartphone controller for an underwater robot.">スマホで操縦する水中ロボット。</p></button><template id="info-h2o"><div class="detail-copy"><p class="tech">Unity · ESP32 · UDP</p><h2 class="detail-title">H2OROBOT</h2><p class="detail-description" data-en="Tap the phone screen and the robot’s motors spin. A Unity app sends commands over Wi-Fi to an ESP32. With a DualSense connected, I can steer with the sticks while working the arm and basket.">スマホのボタンを押すと、水中ロボットのモーターが回ります。Unityでつくった操作画面からWi-FiでESP32に指示を送る仕組みです。DualSenseをつなげば、スティックで移動しながらアームやかごを操作できます。</p><div class="modal-buttons"><a href="/h2orobot" class="pill"><span data-en="View project">作品を見る</span><svg class="ic i-diag" aria-hidden="true"><use href="#i-diag"/></svg></a><a href="/underwater" class="text-link"><span data-en="Control system">制御の仕組み</span><svg class="ic i-diag" aria-hidden="true"><use href="#i-diag"/></svg></a><a href="https://github.com/enadorry/H2OROBOT" class="text-link" target="_blank" rel="noopener"><span>GitHub</span><svg class="ic i-diag" aria-hidden="true"><use href="#i-diag"/></svg></a></div></div></template></article>
+<article data-kind="ai app" data-alt="FLUXDECKのDJ画面。2つのデッキと波形、中央のミキサー。" data-alt-en="FLUXDECK showing two decks, their waveforms and a central mixer."><button type="button" class="project" aria-haspopup="dialog" data-open="fluxdeck"><div class="cover cover-fluxdeck"><img width="1200" height="780" src="/assets/folio/fluxdeck.webp" alt="" loading="eager" decoding="sync"></div><div class="title-row"><span class="work-title">FLUXDECK</span><span class="co" data-en="Made with AI">AIと制作</span><svg class="ic i-diag" aria-hidden="true"><use href="#i-diag"/></svg></div><p class="description" data-en="One desk for mixing tracks and switching visuals.">曲をつないで、映像も切り替えるDJ・VJアプリ。</p></button><template id="info-fluxdeck"><div class="detail-copy"><p class="tech">Windows · WPF · NAudio</p><h2 class="detail-title">FLUXDECK</h2><p class="detail-description" data-en="I wanted to switch visuals while mixing music. With AI, I built a Windows app that puts a DJ mixer and live video controls in one place. I can preview the next visual while sending the current mix to a second display.">曲をつなぎながら、映像もその場で切り替えたい。AIと一緒に、DJミキサーとVJの操作画面をひとつのWindowsアプリにまとめました。手元の画面で次の映像を確認しながら、外部モニターには本番の映像を出せます。</p><div class="modal-buttons"><button type="button" class="pill" data-zoom><span data-en="Enlarge screenshot">画面を拡大</span><svg class="ic i-diag" aria-hidden="true"><use href="#i-diag"/></svg></button></div></div></template></article>
+<article data-kind="web"><button type="button" class="project" aria-haspopup="dialog" data-open="chemistry"><div class="cover cover-chemistry"><img width="1200" height="780" src="/assets/folio/chemistry.svg" alt="" loading="eager" decoding="sync"></div><div class="title-row"><span class="work-title" data-en="Chemistry Pairs">化学ペア</span><svg class="ic i-diag" aria-hidden="true"><use href="#i-diag"/></svg></div><p class="description" data-en="A memory game matching compounds to structural formulas.">物質名と構造式で遊ぶ、有機化学の神経衰弱。</p></button><template id="info-chemistry"><div class="detail-copy"><p class="tech">Web · SVG</p><h2 class="detail-title" data-en="Chemistry Pairs">化学ペア</h2><p class="detail-description" data-en="Which card goes with ethanol? Turn over two cards and match the name of a compound to its structure. There are 78 compounds to learn, with solo practice and a pass-and-play mode.">「エタノール」の相方はどのカードだっけ。物質名と構造式をペアにして遊ぶうちに、少しずつ覚えられるゲームです。78物質を収録。ひとりで練習するほか、スマホを回して対戦もできます。</p><div class="modal-buttons"><a href="https://chemistry-pairs.enadorry-2009.chatgpt.site/" class="pill" target="_blank" rel="noopener"><span data-en="Play now">遊んでみる</span><svg class="ic i-diag" aria-hidden="true"><use href="#i-diag"/></svg></a><a href="https://github.com/enadorry/chemistry-Nervous_breakdown" class="text-link" target="_blank" rel="noopener"><span>GitHub</span><svg class="ic i-diag" aria-hidden="true"><use href="#i-diag"/></svg></a></div></div></template></article>
+<article data-kind="ai robot web" data-alt="StudLabの実行画面。仮想フィールドを走る二輪ロボットとPythonコード。" data-alt-en="StudLab running a two-wheel robot on a virtual field alongside its Python program."><button type="button" class="project" aria-haspopup="dialog" data-open="studlab"><div class="cover cover-studlab"><img width="1200" height="780" src="/assets/folio/studlab.webp" alt="" loading="lazy" decoding="sync"></div><div class="title-row"><span class="work-title">StudLab</span><span class="co" data-en="Made with AI">AIと制作</span><svg class="ic i-diag" aria-hidden="true"><use href="#i-diag"/></svg></div><p class="description" data-en="A virtual robotics lab for testing Python in the browser.">Pythonで動かす、ブラウザのロボット実験室。</p></button><template id="info-studlab"><div class="detail-copy"><p class="tech">Python · Web · SPIKE Prime</p><h2 class="detail-title">StudLab</h2><p class="detail-description" data-en="When the hardware is out of reach, I still want to test the code. I worked with AI to build a browser simulator for a two-wheel SPIKE Prime robot. Its simulated distance and color sensors let me check each turn against the trail the robot leaves behind.">実機が手元にないときも、書いたプログラムを試せるように。AIと一緒に、SPIKE Primeの二輪ロボットをブラウザ上で動かすシミュレーターをつくりました。距離や色のセンサーは簡易モデルで、走った跡も確認できます。</p><div class="modal-buttons"><button type="button" class="pill" data-zoom><span data-en="Enlarge screenshot">画面を拡大</span><svg class="ic i-diag" aria-hidden="true"><use href="#i-diag"/></svg></button></div></div></template></article>
+<article data-kind="app"><button type="button" class="project" aria-haspopup="dialog" data-open="wavecue"><div class="cover cover-wavecue"><img width="1200" height="780" src="/assets/folio/wavecue.svg" alt="" loading="lazy" decoding="sync"></div><div class="title-row"><span class="work-title">Wavecue</span><svg class="ic i-diag" aria-hidden="true"><use href="#i-diag"/></svg></div><p class="description" data-en="A two-deck VJ mixer for beat-timed transitions.">音と映像を拍に合わせてつなぐ、2デッキのVJミキサー。</p></button><template id="info-wavecue"><div class="detail-copy"><p class="tech">Windows · JavaScript</p><h2 class="detail-title">Wavecue</h2><p class="detail-description" data-en="Pair a video and a song on a pad, then trigger both with a single tap. Set the tempo and press space to crossfade over four beats. A separate output window keeps the controls off the big screen.">動画と好きな曲を同じパッドに割り当てて、ひと押しで再生。テンポを決めてスペースキーを押すと、4拍かけて次の映像に切り替わります。映像だけを別の画面に出して、手元で操作できます。</p><div class="modal-buttons"><a href="https://github.com/enadorry/Wavecue" class="pill" target="_blank" rel="noopener"><span data-en="Open GitHub">GitHubで見る</span><svg class="ic i-diag" aria-hidden="true"><use href="#i-diag"/></svg></a></div></div></template></article>
+<article data-kind="ai web"><button type="button" class="project" aria-haspopup="dialog" data-open="terminal"><div class="cover cover-terminal"><div class="train" aria-hidden="true"><div><i></i><i></i><i></i></div><pre>              (  )        (   )
+          ( )      (  )
+         __        _________
+        |  |  ____| []   [] |     ____________
+     ___|  |_|____|         |____|   COAL     |
+    /___|_________|_________|    |____________|
+   /___/ (O)==(O)==(O)  (o)       (o)    (o)</pre></div></div><div class="title-row"><span class="work-title">enadorry.dev / Terminal</span><span class="co" data-en="Made with AI">AIと制作</span><svg class="ic i-diag" aria-hidden="true"><use href="#i-diag"/></svg></div><p class="description" data-en="A portfolio with a steam train hiding in the terminal.">コマンドを打つと、汽車が走るポートフォリオ。</p></button><template id="info-terminal"><div class="detail-copy"><p class="tech">JavaScript · ASCII</p><h2 class="detail-title">enadorry.dev / Terminal</h2><p class="detail-description" data-en="Somewhere in the process of building this portfolio with AI, I added a steam train. Type “sl” to see it. Try “aquarium” for swimming fish or “fireworks” for a little show.">AIと一緒にポートフォリオをつくっていたら、いつの間にか汽車が走るようになりました。試しに「sl」と打ってみてください。魚が泳ぐ「aquarium」や、花火が上がる「fireworks」もあります。</p><div class="modal-buttons"><a href="/terminal.html?run=sl" class="pill" data-terminal data-run="sl"><span data-en="Run the train">汽車を走らせる</span><svg class="ic i-terminal" aria-hidden="true"><use href="#i-terminal"/></svg></a><a href="/terminal.html" class="text-link" data-terminal><span data-en="Open terminal">ターミナルを開く</span><svg class="ic i-terminal" aria-hidden="true"><use href="#i-terminal"/></svg></a><a href="https://note.com/enadorry/n/n48c185430ef3" class="text-link" target="_blank" rel="noopener"><span data-en="Read the story">制作の話</span><svg class="ic i-diag" aria-hidden="true"><use href="#i-diag"/></svg></a></div></div></template></article></div><ul class="extra-list" id="extra-list" hidden><li data-kind="ai web"><a href="https://character.sanpo.enadorry.dev/" class="work-line" target="_blank" rel="noopener"><span class="work-title">Companion Walk</span><span class="description" data-en="A prompt for composing a walking scene from a photo and a character reference.">風景写真とキャラクターの絵を1枚ずつ。散歩のシーンをつくるプロンプト配布サイト。</span><svg class="ic i-diag" aria-hidden="true"><use href="#i-diag"/></svg></a></li>
+<li data-kind="web"><a href="https://character.prompt.enadorry.dev/" class="work-line" target="_blank" rel="noopener"><span class="work-title">Character Prompts</span><span class="description" data-en="Copy a character prompt or download the Markdown file.">キャラクター制作用のプロンプトをコピー、またはMarkdownでダウンロード。</span><svg class="ic i-diag" aria-hidden="true"><use href="#i-diag"/></svg></a></li>
+<li data-kind="app"><a href="https://github.com/enadorry/convenience-store--Barcode" class="work-line" target="_blank" rel="noopener"><span class="work-title" data-en="Kaimono Scan">かいものスキャン</span><span class="description" data-en="Scan barcodes on Android and keep a running total as you shop.">お店でバーコードを読み取って、カゴの中の合計金額を計算するAndroidアプリ。</span><svg class="ic i-diag" aria-hidden="true"><use href="#i-diag"/></svg></a></li>
+<li data-kind="app"><a href="https://github.com/enadorry/InfiniteFocus" class="work-line" target="_blank" rel="noopener"><span class="work-title">Infinite Focus</span><span class="description" data-en="An offline Android app that composes background music one bar at a time.">スマホの中で次の小節をつくり続ける、オフラインの作業用BGM。</span><svg class="ic i-diag" aria-hidden="true"><use href="#i-diag"/></svg></a></li>
+<li data-kind="app"><a href="https://github.com/enadorry/SoundCloud-Discord" class="work-line" target="_blank" rel="noopener"><span class="work-title">SoundCloud → Discord</span><span class="description" data-en="Show what’s playing on SoundCloud in your Discord activity.">ブラウザで聴いている曲をDiscordのアクティビティに表示。</span><svg class="ic i-diag" aria-hidden="true"><use href="#i-diag"/></svg></a></li>
+<li data-kind="web"><a href="/interactive" class="work-line"><span class="work-title" data-en="Interactive Experiments">触って遊べるもの</span><span class="description" data-en="Small experiments in button feedback, dialogue timing and games.">ボタンの反応や会話のテンポを試す、小さなゲームとUIの実験。</span><svg class="ic i-diag" aria-hidden="true"><use href="#i-diag"/></svg></a></li>
+<li data-kind="web"><a href="/companions" class="work-line"><span class="work-title" data-en="Character Garden">うちの子たちの庭</span><span class="description" data-en="A little garden where Shizuku, Sora and friends can wander or nap.">歩いたり、眠ったり。ShizukuやSoraと過ごせる小さな庭。</span><svg class="ic i-diag" aria-hidden="true"><use href="#i-diag"/></svg></a></li>
+<li data-kind="app"><a href="/local-ai" class="work-line"><span class="work-title">Local AI</span><span class="description" data-en="A Discord bot for talking to Ollama on a local computer.">手元のPCで動かすOllamaとDiscordで話す実験。</span><svg class="ic i-diag" aria-hidden="true"><use href="#i-diag"/></svg></a></li>
+<li data-kind="web"><a href="/sound-apps/water/" class="work-line"><span class="work-title" data-en="Sound Garden">水音の庭</span><span class="description" data-en="Mix drops, ice and chimes into your own water soundscape.">しずくや氷、風鈴の音を混ぜて、自分の好きな水音をつくる。</span><svg class="ic i-diag" aria-hidden="true"><use href="#i-diag"/></svg></a></li>
+<li data-kind="web"><a href="/sound-apps/focus/" class="work-line"><span class="work-title">EVERFLOW</span><span class="description" data-en="An endless browser performance with adjustable tempo and note density.">テンポや音の数を調節して楽しむ、終わらない自動演奏。</span><svg class="ic i-diag" aria-hidden="true"><use href="#i-diag"/></svg></a></li></ul>
+<div class="more-holder"><button class="soft-pill" id="more-works" aria-expanded="false" aria-controls="projects extra-list"><span>ほかの作品を見る</span><svg class="ic i-chevron" aria-hidden="true"><use href="#i-chevron"/></svg></button></div>
+</section>
+<section class="wrap split-section inline-terminal" id="terminal" aria-labelledby="terminal-title">
+<div class="section-mark">
+<h2 id="terminal-title">Terminal</h2>
+<a class="line-link" data-terminal href="/terminal.html"><span data-en="Open full terminal">大きく開く</span><svg class="ic i-diag" aria-hidden="true"><use href="#i-diag"/></svg></a>
+</div>
+<div class="prompt-area">
+<div class="shell-box">
+<div class="shell-cap"><span aria-hidden="true"><i></i><i></i><i></i></span><b>guest@enadorry.dev</b>
+<button type="button" id="shell-clear" data-en="Clear">クリア</button>
+</div>
+<div class="shell-contents">
+<div id="shell-history"><span>~ $ </span><b id="shell-last">whoami</b></div>
+<div id="shell-out" aria-label="コマンドの出力" data-aria-en="Command output" role="region" tabindex="0"></div>
+<span id="shell-read" role="status" class="sr"></span>
+<form id="shell-form" autocomplete="off">
+<label for="shell-input">~ $</label>
+<input id="shell-input" type="text" name="command" inputmode="text" autocapitalize="off" maxlength="160" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="help" aria-label="コマンドを入力" data-aria-en="Enter a command">
+<button type="submit" aria-label="実行" data-aria-en="Run command"><svg class="ic i-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+</form>
+</div>
+</div>
+<div class="examples" aria-label="コマンド例" data-aria-en="Try a command"><button type="button" data-command="help">help</button><button type="button" data-command="sl">sl</button><button type="button" data-command="donut">donut</button><button type="button" data-command="cmatrix">cmatrix</button><button type="button" data-command="aquarium">aquarium</button><button type="button" data-command="fireworks">fireworks</button><button type="button" data-command="starfield">starfield</button></div>
+</div>
+</section>
+<section id="about" class="wrap split-section about-section">
+<div class="section-mark"><h2>About</h2></div>
+<div class="bio">
+<div class="bio-head">
+<img src="/assets/enadorry-icon.jpg" alt="白黒の猫" data-alt-en="A black and white cat" width="80" height="80" loading="lazy">
+<div><h3 data-en="enadorry">えなどり</h3><p>Shuhei Egawa</p></div>
+</div>
+<p data-en="I like the moment a button on my phone makes a real motor spin. I use Unity, ESP32 boards and Blender to build things on both sides of the screen.">スマホのボタンを押すと、目の前でモーターが回る。そういう瞬間が好きで、Unityで操作画面をつくったり、ESP32を配線したり、Blenderで形を考えたりしています。</p>
+<p data-en="I also work with AI on things I want to try, like a place to test robot programs without hardware. And at some point, this portfolio got its own steam train.">最近はAIと一緒に、ロボットが手元になくてもプログラムを試せる場所をつくりました。ちなみに、このサイトには汽車も走ります。</p>
+<a class="soft-pill train-link" data-terminal data-run="sl" href="/terminal.html?run=sl"><svg class="ic i-terminal" aria-hidden="true"><use href="#i-terminal"/></svg><span data-en="Run the train">汽車を走らせる</span></a>
+</div>
+</section>
+<section class="wrap split-section" id="notes">
+<div class="section-mark"><h2>Notes</h2><a class="line-link" href="https://note.com/enadorry" rel="noopener" target="_blank" data-label="note"><span data-en="More on note">noteを読む</span><svg class="ic i-diag" aria-hidden="true"><use href="#i-diag"/></svg></a></div>
+<ul class="rows notes-rows" id="journal">
+<li><a class="article" href="https://note.com/enadorry/n/ne881a9e8c9ec" target="_blank" rel="noopener"><time datetime="2026-12-17">2026.12.17</time><span lang="ja">脳にチップを埋め込みたい。</span><svg class="ic i-diag" aria-hidden="true"><use href="#i-diag"/></svg></a></li>
+<li><a class="article" href="https://note.com/enadorry/n/neb53574c1538" target="_blank" rel="noopener"><time datetime="2026-12-17">2026.12.17</time><span lang="ja">もう3Dプリンターは人間が扱うものではなくなった。</span><svg class="ic i-diag" aria-hidden="true"><use href="#i-diag"/></svg></a></li>
+<li><a class="article" href="https://note.com/enadorry/n/n48c185430ef3" target="_blank" rel="noopener"><time datetime="2026-12-17">2026.12.17</time><span lang="ja">ポートフォリオを作っていたはずなのだが。</span><svg class="ic i-diag" aria-hidden="true"><use href="#i-diag"/></svg></a></li>
+</ul>
+</section>
+<section class="wrap split-section" id="links" aria-labelledby="links-title">
+<div class="section-mark"><h2 id="links-title">Links</h2><p id="mutual-links-title" data-en="Mutual links">相互リンク</p></div>
+<div class="exchange">
+<a class="friend" href="https://montblank.fun/" target="_blank" rel="noopener">
+<span class="friend-badge"><svg class="ic i-link" aria-hidden="true"><use href="#i-link"/></svg></span>
+<span><strong lang="ja">まろん｡のポートフォリオ</strong><small>montblank.fun</small></span><svg class="ic i-diag" aria-hidden="true"><use href="#i-diag"/></svg></a>
+<div class="invitation">
+<p data-en="Want to exchange links? Send me your site’s name and URL on GitHub.">相互リンクのお誘いは、サイト名とURLを添えてGitHubまで。</p>
+<div class="join-actions">
+<a href="https://github.com/enadorry/enadorrydev.io/issues/1" class="line-link" target="_blank" rel="noopener"><span data-en="Request a link">相互リンクを申し込む</span><svg class="ic i-diag" aria-hidden="true"><use href="#i-diag"/></svg></a>
+<button type="button" class="line-link" id="show-banner" aria-controls="banner-box" aria-expanded="false"><span data-en="Get the banner">リンク用バナー</span><svg class="ic i-chevron" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+</div></div>
+<div id="banner-box" hidden>
+<div class="banner-top"><img src="/assets/folio/banner.svg" width="200" height="40" alt="enadorry.dev"><small>200 × 40</small></div>
+<code id="banner-code">&lt;a href="https://enadorry.dev/"&gt;&lt;img src="https://enadorry.dev/assets/folio/banner.svg" width="200" height="40" alt="enadorry.dev"&gt;&lt;/a&gt;</code>
+<div class="join-actions">
+<button type="button" class="line-link" data-copy="banner"><svg class="ic i-copy" aria-hidden="true"><use href="#i-copy"/></svg><span data-en="Copy HTML">HTMLをコピー</span></button>
+<button type="button" class="line-link" data-copy="link"><svg class="ic i-copy" aria-hidden="true"><use href="#i-copy"/></svg><span data-en="Copy URL">URLをコピー</span></button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer id="contact">
+<div class="wrap">
+<div class="contact-row">
+<h2>Contact</h2>
+<div class="contact-address">
+<a class="email" href="mailto:enadorry@enadorry.dev">enadorry@enadorry.dev</a>
+<button class="arrow-button" type="button" data-copy="email" aria-label="メールアドレスをコピー" data-aria-en="Copy email address"><svg class="ic i-copy" aria-hidden="true"><use href="#i-copy"/></svg></button>
+</div>
+<div class="socials">
+<a href="https://github.com/enadorry" target="_blank" rel="me noopener">GitHub<svg class="ic i-diag" aria-hidden="true"><use href="#i-diag"/></svg></a>
+<a href="https://discord.com/users/936835133770711051" target="_blank" rel="noopener">Discord<svg class="ic i-diag" aria-hidden="true"><use href="#i-diag"/></svg></a>
+<a href="https://keybase.io/enadorry" target="_blank" rel="me noopener">Keybase<svg class="ic i-diag" aria-hidden="true"><use href="#i-diag"/></svg></a>
+<a href="https://x.com/scarlet_shuu" data-social="x" hidden target="_blank" rel="me noopener">X<svg class="ic i-diag" aria-hidden="true"><use href="#i-diag"/></svg></a>
+<a href="https://www.instagram.com/enadorry.2009/" data-social="instagram" hidden target="_blank" rel="me noopener">Instagram<svg class="ic i-diag" aria-hidden="true"><use href="#i-diag"/></svg></a>
+</div>
+</div>
+<div class="foot">
+<span class="copyright">© 2026 enadorry</span>
+<div class="mini">
+<a href="/classic.html" data-en="Classic portfolio">旧ポートフォリオ</a><a href="/keybase.txt" target="_blank" rel="noopener">keybase.txt</a>
+<a href="#terminal">Terminal</a>
+</div>
+<a href="https://count.getloli.com/view/@Enadorry" class="counter" target="_blank" rel="noopener"><span>Visits</span><pre id="digits" hidden aria-hidden="true"></pre><span id="count-status">↗</span></a>
+<a class="arrow-button back" href="#home" aria-label="先頭へ" data-aria-en="Back to top"><svg class="ic i-up" aria-hidden="true"><use href="#i-up"/></svg></a>
+</div>
+</div>
+</footer>
+<div class="toast" id="notice" role="status" aria-live="polite"></div>
+<dialog id="work-view" aria-labelledby="dialog-title">
+<div class="window">
+<button class="close close-project" type="button" autofocus aria-label="閉じる" data-aria-en="Close"><svg class="ic i-close" aria-hidden="true"><use href="#i-close"/></svg></button>
+<div id="work-body"></div>
+</div>
+</dialog>
+<dialog id="photo-view" aria-label="実際の画面" data-aria-en="App screenshot">
+<button class="close" type="button" aria-label="閉じる" data-aria-en="Close"><svg class="ic i-close" aria-hidden="true"><use href="#i-close"/></svg></button>
+<div class="magnify"><img alt=""></div>
+</dialog>
+<dialog id="terminal-view" aria-label="Terminal">
+<div class="terminal-top"><strong><svg class="ic i-terminal" aria-hidden="true"><use href="#i-terminal"/></svg> Terminal</strong>
+<button type="button" class="close" aria-label="ターミナルを閉じる" data-aria-en="Close terminal"><svg class="ic i-close" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+<div id="host"></div>
+</dialog>
+</body></html>

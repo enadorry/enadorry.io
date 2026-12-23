@@ -16,7 +16,26 @@ const scenes=[
 ['Solid State','#d0d9ff','split','Eight vertices turn in three dimensions.','mesh --rotate'],
 ['Paper Tape','#f6d397','banner','Punched tape carries a message across the screen.','tty --feed']
 ];
-const works=[['Companion Walk Prompts','https://character.sanpo.enadorry.dev/'],['Character Prompts','https://character.prompt.enadorry.dev/'],['Underwater Robot','https://enadorry.dev/h2orobot.html'],['Interactive Experiments','https://enadorry.dev/interactive.html'],['Character Garden','https://enadorry.dev/companions.html'],['Local AI','https://enadorry.dev/local-ai.html'],['Sound Garden','https://enadorry.dev/sound-apps/water/index.html'],['Journal','https://note.com/enadorry']];
+const params = new URLSearchParams(location.search);
+const inFrame = window.parent !== window;
+const embedded = params.get('embed') === '1' || (inFrame && ['about:', 'data:'].includes(location.protocol));
+const preview = ['file:', 'about:', 'data:'].includes(location.protocol) ||
+  ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+const requestedShow = params.get('run') || document.documentElement.dataset.run;
+const works = [
+ ['Companion Walk Prompts','https://character.sanpo.enadorry.dev/'],
+ ['Character Prompts','https://character.prompt.enadorry.dev/'],
+ ['Underwater Robot','https://enadorry.dev/h2orobot.html'],
+ ['Interactive Experiments','https://enadorry.dev/interactive.html'],
+ ['Character Garden','https://enadorry.dev/companions.html'],
+ ['Local AI','https://enadorry.dev/local-ai.html'],
+ ['Sound Garden','https://enadorry.dev/sound-apps/water/index.html'],
+ ['Journal','https://note.com/enadorry'],
+ ['Wavecue','https://github.com/enadorry/Wavecue'],
+ ['Chemistry Pairs','https://github.com/enadorry/chemistry-Nervous_breakdown'],
+ ['Infinite Focus','https://github.com/enadorry/InfiniteFocus'],
+ ['Mutual Links','/#links']
+];
 const $=s=>document.querySelector(s), num=i=>String(i+1).padStart(2,'0'),tau=Math.PI*2;
 function art(id,t,w=80,h=25){
  const rows=Array.from({length:h},()=>Array(w).fill(' '));
@@ -43,11 +62,76 @@ function art(id,t,w=80,h=25){
 let active=0,time=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const dialog=$('dialog'),sel=$('#choose');
 scenes.forEach(([name,color,layout,desc],i)=>{sel.add(new Option(num(i)+' '+name,i));let b=document.createElement('button');b.className='tile';b.innerHTML='<pre aria-hidden="true"></pre><strong></strong><small></small>';b.querySelector('pre').textContent=art(i,3,44,14);b.style.color=color;b.querySelector('strong').textContent=num(i)+' / '+name;b.querySelector('small').textContent=desc;b.onclick=()=>{select(i);dialog.close()};$('.grid').append(b)});
-works.forEach(([name,url],i)=>{let a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.innerHTML='<span>'+num(i)+'</span>'+name+' ↗';if(i<2){const host=document.createElement('small');host.className='host';host.textContent=new URL(url).hostname;a.append(host)}$('.index').append(a)});
-function draw(){let w=80;const width=$('figure').clientWidth;$('#screen').style.fontSize=Math.min(17,width/(w*.608))+'px';$('#screen').textContent=art(active,time,w,25);const str='$ '+scenes[active][5];$('#log').textContent=str.slice(0,paused?str.length:Math.min(str.length,1+floorPhase()))+' ▋'}
+function returnToPortfolio(hash = '') {
+ if (embedded && inFrame) {
+  const message = {type:'enadorry-close'};
+  if (hash === '#links') message.hash = hash;
+  parent.postMessage(message, '*');
+ } else {
+  location.assign('/' + hash);
+ }
+}
+if (embedded) {
+ document.documentElement.setAttribute('data-embedded','');
+ // Keep the prompt visible when the portfolio opens a short terminal window.
+ $('.board').before($('.console'));
+ if (inFrame) {
+  $('#home-link').onclick = event => {
+   event.preventDefault();
+   returnToPortfolio();
+  };
+  for (const link of document.querySelectorAll('footer a, #visits a')) {
+   if (link.getAttribute('href').startsWith('/') && ['file:', 'about:', 'data:'].includes(location.protocol)) {
+    link.href = 'https://enadorry.dev' + link.getAttribute('href');
+   }
+   link.target = '_blank';
+   link.relList.add('noopener');
+  }
+  document.addEventListener('keydown', event => {
+   if (event.key === 'Escape' && !dialog.open && !$('.ascii-show') && !event.defaultPrevented) {
+    event.preventDefault();
+    returnToPortfolio();
+   }
+  });
+ }
+}
+function projectLink(name, url) {
+ const a = document.createElement('a');
+ a.href = url;
+ a.textContent = name + '\u00a0↗';
+ if (url === '/#links') {
+  if (embedded && inFrame) {
+   a.onclick = event => {
+    event.preventDefault();
+    returnToPortfolio('#links');
+   };
+  }
+ } else {
+  a.target = '_blank';
+  a.rel = 'noopener';
+ }
+ return a;
+}
+works.forEach(([name,url], i) => {
+ const link = projectLink(name,url);
+ const number = document.createElement('span');
+ number.textContent = num(i);
+ link.prepend(number);
+ if (i < 2) {
+  const host = document.createElement('small');
+  host.className = 'host';
+  host.textContent = new URL(url).hostname;
+  link.append(host);
+ }
+ $('.index').append(link);
+});
+function draw(){let w=80;const width=$('figure').clientWidth;$('#screen').style.fontSize=Math.min(17,width/(w*.608))+'px';$('#screen').textContent=art(active,time,w,25);const str='$ '+scenes[active][4];$('#log').textContent=str.slice(0,paused?str.length:Math.min(str.length,1+floorPhase()))+' ▋'}
 function floorPhase(){return Math.floor((time%8)*12)}
-function select(i){clearTimeout(packageTimer);active=i;time=2;sel.value=i;let [name,color,layout,desc,command]=scenes[i];document.body.className=layout;document.body.style.setProperty('--ink',color);document.body.style.setProperty('--dim',color+'55');$('#path').textContent='~/portfolio / '+name.toLowerCase().replaceAll(' ','-');$('#channel').textContent='TTY '+num(i)+' / 12';$('#prompt').textContent='$ whoami';$('#caption').textContent=name+'  /  '+desc;$('#cmd').value='';$('#out').textContent='';document.querySelectorAll('.tile').forEach((b,j)=>b.setAttribute('aria-current',i===j));location.hash='tty-'+num(i);draw()}
-function fromHash(){const m=/^#tty-(\d+)$/.exec(location.hash);return m&&+m[1]>=1&&+m[1]<=12?+m[1]-1:0}
+function select(i){clearTimeout(packageTimer);active=i;time=2;sel.value=i;let [name,color,layout,desc,command]=scenes[i];document.body.className=layout;document.body.style.setProperty('--ink',color);document.body.style.setProperty('--dim',color+'55');$('#path').textContent='~/portfolio / '+name.toLowerCase().replaceAll(' ','-');$('#channel').textContent='TTY '+num(i)+' / 12';$('#prompt').textContent='$ whoami';$('#caption').textContent=name+'  /  '+desc;$('#cmd').value='';$('#out').textContent='';document.querySelectorAll('.tile').forEach((b,j)=>b.setAttribute('aria-current',i===j));if(!embedded)location.hash='tty-'+num(i);draw()}
+function fromHash() {
+ const number = Number(/^#tty-(\d+)$/.exec(location.hash)?.[1] || document.documentElement.dataset.theme);
+ return Number.isInteger(number) && number >= 1 && number <= scenes.length ? number-1 : 0;
+}
 function motion(){ $('#motion').textContent=paused?'▶ Play':'Ⅱ Pause'}motion();
 $('#motion').onclick=()=>{paused=!paused;motion();draw()};sel.onchange=()=>select(+sel.value);$('#catalog').onclick=()=>dialog.showModal();$('#close').onclick=()=>dialog.close();onhashchange=()=>{if(classicSections.has(location.hash.slice(1))){location.replace('/classic.html'+location.hash);return}if(fromHash()!==active)select(fromHash())};onresize=draw;
 
@@ -150,7 +234,7 @@ function showPackage() {
   skip.remove();
   const links=document.createElement('div');
   links.className='modules';
-  for(const [name,url] of works){const link=document.createElement('a');link.href=url;link.textContent=name+' ↗';link.target='_blank';link.rel='noopener';links.append(link)}
+  for (const [name,url] of works) links.append(projectLink(name,url));
   output.append(links);
   const archive=document.createElement('button');
   archive.textContent='$ ascii  /  Open print archive';
@@ -178,10 +262,14 @@ $('.shell').onsubmit = event => {
   $('#visits').focus();
   return;
  }
- if(asciiShows.run(command,$('#out'),input,()=>paused))return;
- if(command==='sl'){runSteamLocomotive($('#out'),()=>paused);return}
+ if (command === 'home') { returnToPortfolio(); return; }
+ if (command === 'sl' || asciiShows.run(command,$('#out'),input,()=>paused)) {
+  if (command === 'sl') runSteamLocomotive($('#out'),()=>paused);
+  $('#out').scrollIntoView({block:'nearest'});
+  return;
+ }
  const replies = new Map([
-  ['help',asciiShows.help+'sl                 steam locomotive\nls                 list projects\nwhoami             show profile\nvisits             show site visit counter\nsudo apt enadorry   unpack the portfolio\nascii              browse the print archive\nascii cat          print the night-shift cat\nclear              clear output'],
+  ['help',asciiShows.help+'sl                 steam locomotive\nls                 list projects\nwhoami             show profile\nvisits             show site visit counter\nsudo apt enadorry   unpack the portfolio\nascii              browse the print archive\nascii cat          print the night-shift cat\nhome               return to portfolio\nclear              clear output'],
   ['ls',works.map(([name],i)=>num(i)+'  '+name).join('\n')],
   ['whoami','enadorry / egawa shuuhei\nI build things that spark my curiosity.'],
   ['clear','']
@@ -194,25 +282,53 @@ const digitShapes = [
  [' _ ','|_ ','|_|'], [' _ ','  |','  |'], [' _ ','|_|','|_|'],
  [' _ ','|_|',' _|']
 ];
+function displayVisits(record) {
+ if (record?.name !== 'Enadorry' || !Number.isSafeInteger(record.num) || record.num < 0) return false;
+ const display = $('#digits');
+ const digits = Array.from(String(record.num).padStart(7,'0'), digit => digitShapes[Number(digit)]);
+ display.textContent = [0,1,2].map(row => digits.map(shape => shape[row]).join(' ')).join('\n');
+ display.parentElement.setAttribute('aria-label', record.num + ' total visits. View counter statistics');
+ $('#counter-state').hidden = true;
+ display.parentElement.hidden = false;
+ display.hidden = false;
+ return true;
+}
 async function loadVisits() {
- const display = $('#digits'), status = $('#counter-state');
+ const status = $('#counter-state');
+ if (embedded || preview) {
+  status.textContent = 'preview / counter paused';
+  if (embedded && inFrame) {
+   window.addEventListener('message', event => {
+    if (event.source !== parent || event.origin !== window.origin || event.data?.type !== 'enadorry-visits') return;
+    displayVisits(event.data);
+   });
+  }
+  return;
+ }
  try {
   const response = await fetch('https://count.getloli.com/record/@Enadorry', {
    cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout(12000)
   });
-  if (!response.ok) throw new Error('Counter unavailable');
-  const {name, num} = await response.json();
-  if (name !== 'Enadorry' || !Number.isSafeInteger(num) || num < 0) throw new Error('Invalid counter');
-  const digits = Array.from(String(num).padStart(7,'0'), digit => digitShapes[Number(digit)]);
-  display.textContent = [0,1,2].map(row => digits.map(shape => shape[row]).join(' ')).join('\n');
-  display.parentElement.setAttribute('aria-label', num + ' total visits. View counter statistics');
-  status.hidden = true;
-  display.hidden = false;
+  if (!response.ok || !displayVisits(await response.json())) throw new Error('Counter unavailable');
  } catch {
   status.textContent = 'counter offline';
  }
 }
 loadVisits();
-select(fromHash());setInterval(()=>{if(!paused&&!document.hidden&&!dialog.open){time+=.1;draw()}},100);
-
+const narrowCommand = matchMedia('(max-width: 520px)');
+function commandHint() { $('#cmd').placeholder = narrowCommand.matches ? 'Try: help' : 'Try: sudo apt enadorry'; }
+commandHint();
+narrowCommand.addEventListener('change', commandHint);
+select(fromHash());
+setInterval(()=>{if(!paused&&!document.hidden&&!dialog.open){time+=.1;draw()}},100);
+if (embedded && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+ $('#cmd').focus({preventScroll:true});
+}
+if (requestedShow === 'sl') {
+ requestAnimationFrame(() => {
+  if ($('#out').childNodes.length || $('#cmd').value) return;
+  runSteamLocomotive($('#out'), () => paused);
+  $('#out').scrollIntoView({block:'nearest'});
+ });
+}
 }
